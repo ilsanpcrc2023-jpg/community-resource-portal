@@ -1,0 +1,111 @@
+{
+  "asOf": "2026-09-04",
+  "source": "보건복지부 공고 제2026-702호 (2026.9.4.) — 「지역사회 일차의료 혁신 시범사업」 참여기관 선정 결과",
+  "hub": "우리동네의원",
+  "verifiedBy": "공고문 확인(정부 공식 공고)",
+  "verifiedAt": "2026-12-09",
+  "note": "보건복지부 공고 제2026-702호 (2026.9.4.) — 「지역사회 일차의료 혁신 시범사업」 참여기관 선정 결과에 명시된 참여 의원 명단입니다. 원장명·연락처·주소·진료과는 공고문에 포함되어 있지 않아 '확인 필요'로 표시했습니다 — 각 의원에 직접 확인 후 반영 바랍니다.",
+  "regions": [
+    "광산구"
+  ],
+  "clinics": [
+    {
+      "id": "gwangju-gwangsan-pc-01",
+      "region": "광산구",
+      "name": "우리동네의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-02",
+      "region": "광산구",
+      "name": "소촌연합의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-03",
+      "region": "광산구",
+      "name": "건강미현대웰빙의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-04",
+      "region": "광산구",
+      "name": "휴편한연합의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-05",
+      "region": "광산구",
+      "name": "생기가정의학과의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-06",
+      "region": "광산구",
+      "name": "휴가정의학과",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    },
+    {
+      "id": "gwangju-gwangsan-pc-07",
+      "region": "광산구",
+      "name": "현대가정의학과의원",
+      "director": "확인 필요",
+      "phone": "확인 필요",
+      "phoneType": "확인 필요",
+      "paymentModel": "확인 필요",
+      "model": "협력",
+      "district": "확인 필요",
+      "address": "확인 필요",
+      "addressSource": "확인 필요",
+      "specialty": "확인 필요"
+    }
+  ]
+}
