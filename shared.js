@@ -2326,12 +2326,21 @@ const PG_KEYWORD_MAP = {
 function pgEsc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function pgChapterCardHTML(ch){
-  return `<div class="pg-card">
-    <div class="pg-card-hd"><span class="pg-card-code">${ch.code}</span><span class="pg-card-pages">본문 ${ch.bodyPage}쪽</span></div>
-    <div class="pg-card-title">${ch.title.replace(/^[^.]*\.\s*/,'')}</div>
-    <div class="pg-card-summary">${ch.summary}</div>
-    <div class="pg-card-ft">${pgPdfLink(ch.pdfPage)}</div>
-  </div>`;
+  return `<button type="button" class="pg-row" onclick="pgOpenChapterModal('${ch.code}')">
+    <span class="pg-row-code">${ch.code}</span>
+    <span class="pg-row-title">${ch.title.replace(/^[^.]*\.\s*/,'')}</span>
+    <span class="pg-row-pages">본문 ${ch.bodyPage}쪽 ›</span>
+  </button>`;
+}
+
+function pgOpenChapterModal(code){
+  const ch = PG_CHAPTERS.find(c=>c.code===code);
+  if(!ch) return;
+  document.getElementById('mTitle').textContent = '📖 지침 ' + ch.code;
+  document.getElementById('mSub').textContent = ch.title.replace(/^[^.]*\.\s*/,'');
+  document.getElementById('mBody').innerHTML = `<div class="pg-result-a" style="margin-bottom:14px;">${ch.summary}</div><div class="pg-result-ft">근거: 본문 ${ch.bodyPage}쪽 · ${pgPdfLink(ch.pdfPage)}</div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 function pgRenderChapters(bundleId){
@@ -2348,13 +2357,22 @@ function pgBundleFilter(id, btn){
 }
 
 function pgFormCardHTML(f){
-  const localLink = f.linkToLocal ? `<span class="pg-card-local" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-form').scrollIntoView({behavior:'smooth'})">📋 포털 내 연계서식 보기 ›</span>` : '';
-  return `<div class="pg-card">
-    <div class="pg-card-hd"><span class="pg-card-code">[별지 ${f.no}]</span><span class="pg-card-pages">본문 ${f.bodyPage}쪽</span></div>
-    <div class="pg-card-title">${f.name}</div>
-    <div class="pg-card-summary">${f.when}</div>
-    <div class="pg-card-ft">${pgPdfLink(f.pdfPage, '해당 서식 쪽 열기')}${localLink}</div>
-  </div>`;
+  return `<button type="button" class="pg-row" onclick="pgOpenFormModal('${f.no}')">
+    <span class="pg-row-code">[별지 ${f.no}]</span>
+    <span class="pg-row-title">${f.name}</span>
+    <span class="pg-row-pages">본문 ${f.bodyPage}쪽 ›</span>
+  </button>`;
+}
+
+function pgOpenFormModal(no){
+  const f = PG_FORMS.find(x=>x.no===no);
+  if(!f) return;
+  const localLink = f.linkToLocal ? `<div style="margin-top:8px;"><span class="pg-card-local" onclick="closeModal();switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-form').scrollIntoView({behavior:'smooth'})">📋 포털 내 연계서식 보기 ›</span></div>` : '';
+  document.getElementById('mTitle').textContent = '📝 별지 ' + f.no;
+  document.getElementById('mSub').textContent = f.name;
+  document.getElementById('mBody').innerHTML = `<div class="pg-result-a" style="margin-bottom:14px;">${f.when}</div><div class="pg-result-ft">근거: 별지 ${f.no} · 본문 ${f.bodyPage}쪽 · ${pgPdfLink(f.pdfPage, '해당 서식 쪽 열기')}</div>${localLink}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 function pgRenderForms(groupId){
