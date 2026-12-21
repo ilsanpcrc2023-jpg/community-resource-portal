@@ -136,6 +136,24 @@
   </div>
 </div>
 
+<!-- ──────── 지역 선택 (가로 칩 + 지도 아이콘) ──────── -->
+<div class="region-chip-band">
+  <div class="region-chip-band-inner">
+    <span class="rcb-label">📍 지역 선택</span>
+    <div class="rcb-chips">
+      <button class="rcb-chip" onclick="pickRegion('고양시', true, '/')">고양시</button>
+      <button class="rcb-chip" onclick="pickRegion('서울 성북구', true, '/seongbuk/')">성북구</button>
+      <button class="rcb-chip active" onclick="pickRegion('인천 계양구', true, '/gyeyang/')">계양구</button>
+      <button class="rcb-chip" onclick="pickRegion('전북 전주시', true, '/jeonju/')">전주시</button>
+      <button class="rcb-chip" onclick="pickRegion('광주광역시 북구', true, '/gwangju-buk/')">광주 북구</button>
+      <button class="rcb-chip" onclick="pickRegion('광주광역시 광산구', true, '/gwangju-gwangsan/')">광산구</button>
+      <button class="rcb-chip" onclick="pickRegion('부산 서구', true, '/busan-seogu/')">부산 서구</button>
+      <button class="rcb-chip" onclick="pickRegion('제주도', true, '/jeju/')">제주도</button>
+    </div>
+    <button class="rcb-map-btn" onclick="toggleRegionPanel(event)" title="지도로 보기">🗺️</button>
+  </div>
+</div>
+
 <!-- ──────── TABS ──────── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">

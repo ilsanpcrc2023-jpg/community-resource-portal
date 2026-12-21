@@ -138,6 +138,17 @@ header{background:white;color:var(--text);padding:0 28px;display:flex;align-item
 .emg-banner-sm .emg-tels{gap:5px;}
 .emg-banner-sm .emg-tel{font-size:10px;padding:4px 9px;border-radius:6px;gap:3px;}
 
+.region-chip-band{background:#fff;border-bottom:1px solid var(--gray-200);padding:10px 20px;}
+.region-chip-band-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.rcb-label{font-size:11.5px;font-weight:700;color:var(--navy);flex-shrink:0;white-space:nowrap;}
+.rcb-chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin;}
+.rcb-chip{flex-shrink:0;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--text);font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:16px;cursor:pointer;white-space:nowrap;transition:.15s;}
+.rcb-chip:hover{background:var(--gray-200);}
+.rcb-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.rcb-map-btn{flex-shrink:0;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;line-height:1;}
+.rcb-map-btn:hover{background:var(--gray-200);}
+@media (max-width:600px){.region-chip-band{padding:8px 14px;}.rcb-label{display:none;}}
+
 /* ── 공공 자원 탭 ── */
 .domain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:28px;}
 .mono-accent .dom-ico,.mono-accent .dom-tel,.mono-accent .di-tag,.mono-accent .dom-apply{background:rgba(47,102,144,.1)!important;color:var(--navy)!important;border-color:rgba(47,102,144,.22)!important;}
