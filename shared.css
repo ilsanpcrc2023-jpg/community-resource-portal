@@ -100,7 +100,7 @@ header{background:white;color:var(--text);padding:0 28px;display:flex;align-item
 .qa-sub{font-size:10.5px;color:var(--gray-400);margin-top:3px;font-weight:600;}
 
 /* ── TABS ── */
-.tabs-wrap{background:white;border-bottom:2px solid var(--gray-200);position:sticky;top:60px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.tabs-wrap{background:white;border-bottom:2px solid var(--gray-200);position:sticky;top:127px;z-index:85;box-shadow:0 2px 8px rgba(0,0,0,.06);}
 .tabs-inner{max-width:1100px;margin:0 auto;padding:0 12px;display:flex;justify-content:center;gap:0;overflow-x:auto;}
 .tab-btn{padding:14px 10px;font-size:12px;font-weight:600;color:var(--gray-400);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s;display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:'Noto Sans KR',sans-serif;flex-shrink:0;}
 .tab-btn:hover{color:var(--navy);}
@@ -151,14 +151,14 @@ header{background:white;color:var(--text);padding:0 28px;display:flex;align-item
 .region-inline-wrap{max-width:1100px;margin:0 auto;padding:0 28px;}
 @media (max-width:600px){.region-inline-wrap{padding:0 10px;}}
 
-.region-id-band{background:#fff;border-bottom:1px solid var(--gray-200);padding:14px 28px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:.15s;}
+.region-id-band{background:#fff;border-bottom:1px solid var(--gray-200);padding:14px 28px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:.15s;position:sticky;top:60px;z-index:90;}
 .region-id-band:hover{background:var(--gray-100);}
 .rid-icon{height:38px;width:auto;display:block;border-radius:6px;flex-shrink:0;}
 .rid-text{text-align:left;}
 .rid-name{font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;}
 .rid-sub{font-size:11px;color:var(--gray-400);}
 .rid-switch{font-size:11px;font-weight:700;color:var(--teal);background:var(--gray-100);border:1px solid var(--gray-200);padding:5px 11px;border-radius:14px;white-space:nowrap;margin-left:4px;}
-@media (max-width:600px){.region-id-band{padding:11px 14px;gap:9px;}.rid-icon{height:32px;}.rid-name{font-size:13px;}.rid-switch{display:none;}}
+@media (max-width:600px){.region-id-band{padding:11px 14px;gap:9px;top:52px;}.rid-icon{height:32px;}.rid-name{font-size:13px;}.rid-switch{display:none;}}
 
 /* ── 공공 자원 탭 ── */
 .domain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:28px;}
@@ -1063,7 +1063,7 @@ footer strong{color:rgba(255,255,255,.85);}
   header img{height:32px!important;}
 
   /* ── 탭 ── */
-  .tabs-wrap{top:52px;}
+  .tabs-wrap{top:108px;}
   .tabs-inner{padding:0 6px;}
   .tab-btn{padding:11px 9px;font-size:11px;gap:3px;}
   .tab-count{font-size:9px;padding:1px 5px;min-width:18px;}
