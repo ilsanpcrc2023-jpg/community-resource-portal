@@ -2226,7 +2226,7 @@ function vnRender(){
    PDF: data/docs/primary_care_innovation_pilot_guideline_2026-09.pdf (93쪽, A4 2-up 인쇄)
    쪽수 변환: PDF쪽 = 4 + ceil(본문쪽 ÷ 2)
 ════════════════════════════════════════════════════════ */
-const PG_PDF_URL = 'data/docs/primary_care_innovation_pilot_guideline_2026-09.pdf';
+const PG_PDF_URL = '/data/docs/primary_care_innovation_pilot_guideline_2026-09.pdf';
 const PG_META = { guidelineAsOf: '2026.9', reflectedAt: '2026-12-21' };
 
 function pgPdfLink(pdfPage, label){

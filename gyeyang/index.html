@@ -109,29 +109,24 @@
   </div>
 </div>
 
-<!-- ──────── 빠른 메뉴 (히어로 하단에 겹치는 카드 행) ──────── -->
+<!-- ──────── 전국 공통 정보 (히어로 하단에 겹치는 카드 행) ──────── -->
 <div class="quick-access">
-  <div class="qa-label-hd">⚡ 바로가기</div>
-  <div class="qa-inner">
-    <a class="qa-card" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+  <div class="qa-label-hd">🌐 전국 공통 정보 <span style="font-weight:400;color:var(--gray-400);font-size:11px;">— 지역과 무관한 제도·지침입니다. 우리 지역 기관·명단은 아래 지도에서 지역을 선택해 확인하세요.</span></div>
+  <div class="qa-inner" style="grid-template-columns:repeat(3,1fr);">
+    <a class="qa-card" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-guideline').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🩺</div>
       <div class="qa-label">일차의료 혁신시범사업</div>
-      <div class="qa-sub">확인 필요</div>
+      <div class="qa-sub">운영지침 16개 장 · 서식 23종</div>
     </a>
-    <a class="qa-card" onclick="switchTab('homecare', document.querySelector('.tab-btn[data-tab=&quot;homecare&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+    <a class="qa-card" onclick="switchTab('homecare', document.querySelector('.tab-btn[data-tab=&quot;homecare&quot;]'));document.getElementById('tab-homecare').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🏠</div>
       <div class="qa-label">재택의료·방문진료</div>
-      <div class="qa-sub">확인 필요</div>
+      <div class="qa-sub">공식 지침·서식·제도 안내</div>
     </a>
-    <a class="qa-card" onclick="switchTab('integrated', document.querySelector('.tab-btn[data-tab=&quot;integrated&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+    <a class="qa-card" onclick="switchTab('integrated', document.querySelector('.tab-btn[data-tab=&quot;integrated&quot;]'));document.getElementById('tab-integrated').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🔗</div>
       <div class="qa-label">통합돌봄 신청</div>
-      <div class="qa-sub">법정 절차·신청창구</div>
-    </a>
-    <a class="qa-card" onclick="openModal('allContacts')">
-      <div class="qa-ico">📞</div>
-      <div class="qa-label">전체 기관 연락처</div>
-      <div class="qa-sub">인천 계양구(확인 필요) + 전국 공공기관</div>
+      <div class="qa-sub">전국 공통 법정 절차</div>
     </a>
   </div>
 </div>
@@ -201,8 +196,53 @@
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
     <button class="hc-fbtn" onclick="document.getElementById('pc-sec-org').scrollIntoView({behavior:'smooth'})">🏥 기관안내</button>
     <button class="hc-fbtn" onclick="pcShowBizInfo()">📋 사업안내</button>
+    <button class="hc-fbtn" onclick="document.getElementById('pc-sec-guideline').scrollIntoView({behavior:'smooth'})">📚 운영지침 찾기</button>
     <button class="hc-fbtn" onclick="document.getElementById('pc-sec-form').scrollIntoView({behavior:'smooth'})">📝 연계서식</button>
   </div>
+
+  <!-- 운영지침 색인 & 빠른 찾기 -->
+  <div id="pc-sec-guideline" class="pc-cat-band">📚 운영지침 찾기</div>
+  <div class="chk-card" style="margin-top:18px;">
+    <div class="chk-hd" style="background:linear-gradient(135deg,var(--teal),#2a7f7f);">
+      <h3>🔍 운영지침 색인 &amp; 빠른 찾기</h3>
+      <p class="pg-meta-bar" style="color:rgba(255,255,255,.85);margin:0;">지침 기준일 <b style="color:#fff;" id="pg-meta-asof">-</b> · 포털 반영일 <b style="color:#fff;" id="pg-meta-reflected">-</b></p>
+    </div>
+    <div class="chk-body">
+      <div class="pg-search-wrap">
+        <input id="pg-search-input" class="pg-search-input" type="text" placeholder="예: 방문료 본인부담, 해지, 수정요청서, 거점지원기관 역할 ..." oninput="pgSearch(this.value)">
+      </div>
+      <div class="pg-chips" id="pg-chips"></div>
+      <div id="pg-search-results"></div>
+    </div>
+  </div>
+
+  <div class="chk-card" style="margin-top:14px;">
+    <div class="chk-hd"><h3>📖 지침 장별 목차 (13개 장 · 16개 절편)</h3><p>묶음을 고르면 해당 장만 표시됩니다 — 카드의 "PDF 열기"로 실제 쪽까지 바로 이동합니다</p></div>
+    <div class="chk-body">
+      <div class="pg-filter-row">
+        <button class="pg-bundle-chip active" onclick="pgBundleFilter('all',this)">전체</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b1',this)">① 사업·대상자·보상</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b2',this)">② 수가·청구</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b3',this)">③ 자료제출 시스템</button>
+      </div>
+      <div class="pg-grid" id="pg-chapters-grid"></div>
+    </div>
+  </div>
+
+  <div class="chk-card" style="margin-top:14px;">
+    <div class="chk-hd"><h3>📝 서식 자료실 (별지 23종)</h3><p>용도별 4그룹으로 모았습니다 — 작성 시점을 먼저 확인하세요</p></div>
+    <div class="chk-body">
+      <div class="pg-filter-row">
+        <button class="pg-form-chip active" onclick="pgFormFilter('all',this)">전체</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g1',this)">환자 등록·동의</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g2',this)">진료·평가·방문</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g3',this)">거점 연계·의뢰</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g4',this)">행정·변경·보안</button>
+      </div>
+      <div class="pg-grid" id="pg-forms-grid"></div>
+    </div>
+  </div>
+
 
   <!-- 사업안내 — 환자 중심 일차의료 서비스 제공 흐름도 (기본 접힘) -->
   <div id="pc-sec-biz" class="pc-cat-band" onclick="toggleBizInfo()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
@@ -1170,6 +1210,7 @@ const HC_DATA = {
 hcRender();
 pcRender();
 vnRender();
+pgInit();
 
 </script>
 </body>
