@@ -117,29 +117,29 @@
   </div>
 </div>
 
-<!-- ──────── 빠른 메뉴 (히어로 하단에 겹치는 카드 행) ──────── -->
+<!-- ──────── 전국 공통 정보 (히어로 하단에 겹치는 카드 행) ──────── -->
 <div class="quick-access">
-  <div class="qa-label-hd">⚡ 바로가기</div>
+  <div class="qa-label-hd">🌐 전국 공통 정보 <span style="font-weight:400;color:var(--gray-400);font-size:11px;">— 지역과 무관한 제도·지침입니다. 우리 지역 기관·명단은 아래 지도에서 지역을 선택해 확인하세요.</span></div>
   <div class="qa-inner">
-    <a class="qa-card" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+    <a class="qa-card" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-guideline').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🩺</div>
       <div class="qa-label">일차의료 혁신시범사업</div>
-      <div class="qa-sub">12개소 바로 전화</div>
+      <div class="qa-sub">운영지침 16개 장 · 서식 23종</div>
     </a>
-    <a class="qa-card" onclick="switchTab('homecare', document.querySelector('.tab-btn[data-tab=&quot;homecare&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+    <a class="qa-card" onclick="switchTab('homecare', document.querySelector('.tab-btn[data-tab=&quot;homecare&quot;]'));document.getElementById('tab-homecare').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🏠</div>
       <div class="qa-label">재택의료·방문진료</div>
-      <div class="qa-sub">8개소 운영 확인</div>
+      <div class="qa-sub">공식 지침·서식·제도 안내</div>
     </a>
-    <a class="qa-card" onclick="switchTab('integrated', document.querySelector('.tab-btn[data-tab=&quot;integrated&quot;]'));document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth'})">
+    <a class="qa-card" onclick="switchTab('integrated', document.querySelector('.tab-btn[data-tab=&quot;integrated&quot;]'));document.getElementById('ic-sec-legal').scrollIntoView({behavior:'smooth'})">
       <div class="qa-ico">🔗</div>
       <div class="qa-label">통합돌봄 신청</div>
-      <div class="qa-sub">법정 절차·신청창구</div>
+      <div class="qa-sub">전국 공통 법정 절차</div>
     </a>
-    <a class="qa-card" onclick="openModal('allContacts')">
+    <a class="qa-card" onclick="openModal('allResources')">
       <div class="qa-ico">📞</div>
-      <div class="qa-label">전체 기관 연락처</div>
-      <div class="qa-sub">고양시 + 전국 공공기관</div>
+      <div class="qa-label">전국 공통 기관 연락처</div>
+      <div class="qa-sub">장기요양·복지로·치매·정신건강</div>
     </a>
   </div>
 </div>
@@ -591,7 +591,7 @@
 <div class="tab-panel" id="tab-integrated">
 
   <!-- 개요 카드 -->
-  <div class="ic-overview">
+  <div class="ic-overview" id="ic-sec-legal">
     <div class="ic-overview-inner">
       <div class="ic-ov-left">
         <h2>고양특례시<br><span>통합 돌봄 사업</span></h2>
