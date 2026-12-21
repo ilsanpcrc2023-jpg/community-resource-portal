@@ -199,7 +199,51 @@
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
     <button class="hc-fbtn" onclick="document.getElementById('pc-sec-org').scrollIntoView({behavior:'smooth'})">🏥 기관안내</button>
     <button class="hc-fbtn" onclick="pcShowBizInfo()">📋 사업안내</button>
+    <button class="hc-fbtn" onclick="document.getElementById('pc-sec-guideline').scrollIntoView({behavior:'smooth'})">📚 운영지침 찾기</button>
     <button class="hc-fbtn" onclick="document.getElementById('pc-sec-form').scrollIntoView({behavior:'smooth'})">📝 연계서식</button>
+  </div>
+
+  <!-- 운영지침 색인 & 빠른 찾기 -->
+  <div id="pc-sec-guideline" class="pc-cat-band">📚 운영지침 찾기</div>
+  <div class="chk-card" style="margin-top:18px;">
+    <div class="chk-hd" style="background:linear-gradient(135deg,var(--teal),#2a7f7f);">
+      <h3>🔍 운영지침 색인 &amp; 빠른 찾기</h3>
+      <p class="pg-meta-bar" style="color:rgba(255,255,255,.85);margin:0;">지침 기준일 <b style="color:#fff;" id="pg-meta-asof">-</b> · 포털 반영일 <b style="color:#fff;" id="pg-meta-reflected">-</b></p>
+    </div>
+    <div class="chk-body">
+      <div class="pg-search-wrap">
+        <input id="pg-search-input" class="pg-search-input" type="text" placeholder="예: 방문료 본인부담, 해지, 수정요청서, 거점지원기관 역할 ..." oninput="pgSearch(this.value)">
+      </div>
+      <div class="pg-chips" id="pg-chips"></div>
+      <div id="pg-search-results"></div>
+    </div>
+  </div>
+
+  <div class="chk-card" style="margin-top:14px;">
+    <div class="chk-hd"><h3>📖 지침 장별 목차 (13개 장 · 16개 절편)</h3><p>묶음을 고르면 해당 장만 표시됩니다 — 카드의 "PDF 열기"로 실제 쪽까지 바로 이동합니다</p></div>
+    <div class="chk-body">
+      <div class="pg-filter-row">
+        <button class="pg-bundle-chip active" onclick="pgBundleFilter('all',this)">전체</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b1',this)">① 사업·대상자·보상</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b2',this)">② 수가·청구</button>
+        <button class="pg-bundle-chip" onclick="pgBundleFilter('b3',this)">③ 자료제출 시스템</button>
+      </div>
+      <div class="pg-grid" id="pg-chapters-grid"></div>
+    </div>
+  </div>
+
+  <div class="chk-card" style="margin-top:14px;">
+    <div class="chk-hd"><h3>📝 서식 자료실 (별지 23종)</h3><p>용도별 4그룹으로 모았습니다 — 작성 시점을 먼저 확인하세요</p></div>
+    <div class="chk-body">
+      <div class="pg-filter-row">
+        <button class="pg-form-chip active" onclick="pgFormFilter('all',this)">전체</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g1',this)">환자 등록·동의</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g2',this)">진료·평가·방문</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g3',this)">거점 연계·의뢰</button>
+        <button class="pg-form-chip" onclick="pgFormFilter('g4',this)">행정·변경·보안</button>
+      </div>
+      <div class="pg-grid" id="pg-forms-grid"></div>
+    </div>
   </div>
 
   <!-- 사업안내 — 환자 중심 일차의료 서비스 제공 흐름도 (기본 접힘) -->
@@ -1786,6 +1830,7 @@ const HC_DATA = {
 hcRender();
 pcRender();
 vnRender();
+pgInit();
 
 </script>
 </body>

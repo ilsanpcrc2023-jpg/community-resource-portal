@@ -2219,3 +2219,241 @@ function vnRender(){
     });
 }
 
+
+/* ════════════════════════════════════════════════════════
+   운영지침 색인 · 서식 자료실 · 빠른 찾기 (일차의료 혁신시범사업)
+   근거: 지역사회 일차의료 혁신 시범사업 운영지침(2026.9, 건강보험심사평가원)
+   PDF: data/docs/primary_care_innovation_pilot_guideline_2026-09.pdf (93쪽, A4 2-up 인쇄)
+   쪽수 변환: PDF쪽 = 4 + ceil(본문쪽 ÷ 2)
+════════════════════════════════════════════════════════ */
+const PG_PDF_URL = 'data/docs/primary_care_innovation_pilot_guideline_2026-09.pdf';
+const PG_META = { guidelineAsOf: '2026.9', reflectedAt: '2026-12-21' };
+
+function pgPdfLink(pdfPage, label){
+  return `<a href="${PG_PDF_URL}#page=${pdfPage}" target="_blank" class="pg-pagelink">${label || ('PDF ' + pdfPage + '쪽 열기')} ›</a>`;
+}
+
+const PG_BUNDLES = [
+  { id:'b1', label:'① 사업·대상자·보상', chapters:['I','II','III','IV','V','VI','VII','XI','XII','XIII'] },
+  { id:'b2', label:'② 수가·청구', chapters:['VIII-1','IX-1','VIII-2','IX-2'] },
+  { id:'b3', label:'③ 자료제출 시스템', chapters:['X-1','X-2'] },
+];
+
+const PG_CHAPTERS = [
+  { code:'I', title:'Ⅰ. 시범사업 개요', summary:'초고령화·만성질환 증가에 대응해 동네 의원의 포괄적·지속적 건강관리를 통합 보상한다. 근거는 「보건의료기본법」 제44조, 「국민건강보험법」 제41조의5. 복지부(총괄·운영위원회), 심평원(수가·심사·평가·시스템), 건보공단(HCC 산출·교육관리·비용지급), 지자체(지역자원 연계)가 맡는다.', bodyPage:'1~4', pdfPage:5, bundle:'b1' },
+  { code:'II', title:'Ⅱ. 시범사업 내용', summary:"사업명은 '지역사회 일차의료 혁신 시범사업', 2026.9.29.부터 3년간. 단독모형(의원 자체 다학제팀 4인 이상)과 협력모형(거점 1개소+일차의료기관 5~10개소)이 있다. 대상은 50세 이상 건강보험·의료급여 환자(동의자), 기관당 최대 1,000명, HCC 4개 분위로 분류. 보상은 기본보상(➊진료서비스+➋일차의료서비스)+➌운영지원보상(단독 3천만 원·거점 1.5억 원)+➍성과보상(최대 20%·10%) 구조다.", bodyPage:'5~13', pdfPage:7, bundle:'b1' },
+  { code:'III', title:'Ⅲ. 강화된 일차의료서비스 주요 내용', summary:'환자 등록 → 포괄평가·계획수립(요약지 생성) → 맞춤형 건강관리 6종(①건강·예방 ②질환·약물 ③다학제팀 교육·상담 ④비대면 관리 ⑤적정기관 연계·조정(Fast-track) ⑥방문진료·간호) → 지역사회 연계. 서식 제출: 제6호 포괄평가, 제8호 모니터링, 제9호 교육·상담, 제10호 환자관리, 제11호 방문서비스.', bodyPage:'14~19', pdfPage:11, bundle:'b1' },
+  { code:'IV', title:'Ⅳ. 대상 기관 선정', summary:'참여를 원하는 기관은 요건을 갖춰 단독 또는 협력체계로 ➊참여 신청서 ➋이행계획서 ➌이행약정서를 제출한다. 선정위원회 심의로 참여 요건·서류 충족 여부, 일차의료서비스 제공 역량, 지역 분포 등 정책 여건을 종합 평가한다.', bodyPage:'20', pdfPage:14, bundle:'b1' },
+  { code:'V', title:'Ⅴ. 운영지원금 지급 및 운용 기준', summary:'단독모형 3천만 원, 협력모형 거점지원기관 1.5억 원을 사업연도 시작 시 100% 사전 지급한다. 인건비성 비용 70% 이상, 사업운영비 30% 이내. 전용통장·전용카드로 집행하며, 사용계획서(제4호)는 사업 시작 1개월 내, 정산보고서(제5호)는 사업연도 종료 후 2개월 내 제출. 목적 외 사용 시 환수·상계한다.', bodyPage:'21~27', pdfPage:15, bundle:'b1' },
+  { code:'VI', title:'Ⅵ. 시범사업 참여인력 교육', summary:'건보공단 온라인 플랫폼(primary.hunet.co.kr)에서 상시 수강한다. 의사·다학제팀 과정 7시간, 간호사 과정 6시간을 사업 참여 전 1회 100% 이수해야 한다. 이수증은 보건의료자원통합신고포털(hurb.or.kr)에 신고하며 유효기간 제한은 없다.', bodyPage:'28~30', pdfPage:18, bundle:'b1' },
+  { code:'VII', title:'Ⅶ. 시범사업 현황 신고', summary:"참여기관 확인·철회, 팀운영 및 병동 현황 신고(병동구분 '특수', 병동코드 '지역사회 일차의료'), 참여인력 교육 이수 및 근무병동 신고를 보건의료자원통합신고포털(hurb.or.kr)에서 한다. 접수 후 2주 이내 처리되며, 협력모형 일차의료기관은 등록 환자 700명 초과 시 전담간호사 1인을 신고해야 한다.", bodyPage:'31~37', pdfPage:20, bundle:'b1' },
+  { code:'VIII-1', title:'Ⅷ-1. 요양(의료)급여비용 산정 — 의원, 보건의료원(병원, 종합병원)', summary:'일차의료 통합관리료는 ➊HCC분위별 통합수가(통합수가제 선택 기관), ➋일차의료 기능강화료, ➌방문료(방문진료료·방문간호료)로 구성된다. 포괄평가·계획수립 완료일부터 산정하고 종별·야간 등 각종 가산은 없다. 방문료는 환자당 연간 18회 이내이며, 야간·공휴 가산 없음.', bodyPage:'38~44', pdfPage:23, bundle:'b2' },
+  { code:'IX-1', title:'Ⅸ-1. 요양(의료)급여비용 청구방법 — 의원, 보건의료원(병원, 종합병원)', summary:"일차의료 통합관리료는 진료형태 '2'(의과외래, 보건기관 외래)로, HCC 통합수가 적용 환자의 통합관리료 外 진료는 진료형태 'K'(지역사회 일차의료 혁신 시범사업 HCC외래)로 청구서를 분리한다. 명세서도 분리 작성하고, 특정내역 구분코드(MT002)에 S052(통합·기능강화), S053(통합관리료 外 진료), S054(방문료)를 기재한다. 청구 가능일부터 2개월 내 청구.", bodyPage:'45~53', pdfPage:27, bundle:'b2' },
+  { code:'VIII-2', title:'Ⅷ-2. 요양(의료)급여비용 산정 — 보건소, 보건지소', summary:'보건소·보건지소는 행위별수가제만 선택하며 일차의료 기능강화료만 산정한다(IC221~IC224). 포괄평가·계획수립 완료일부터 매월 말일 등록 유지 환자당 월 1회, 연 12회 이내. 기존 보건기관 진료수가는 방문당으로 종전과 같이 산정한다.', bodyPage:'54~57', pdfPage:31, bundle:'b2' },
+  { code:'IX-2', title:'Ⅸ-2. 요양(의료)급여비용 청구방법 — 보건소, 보건지소', summary:"일차의료 통합관리료와 내원 진료내역의 심사청구서는 구분 없이 하나로 작성하되, 명세서는 시범사업 내역과 비시범사업 내역을 분리한다. '일차의료 기능강화료'는 특정기호 S052로 청구하고 내원일자는 산정대상 월의 말일로 기재한다.", bodyPage:'58~61', pdfPage:33, bundle:'b2' },
+  { code:'X-1', title:'Ⅹ-1. 자료제출 시스템 이용방법 — 일차의료기관', summary:'심평원 시범사업 자료제출 시스템(aq.hira.or.kr/hira_mc)에서 대상자 등록·조회·변경·연장·종료, 건강정보 요약지 확인, 서비스 제공 내역 입력(포괄평가·계획수립, 환자 모니터링, 교육·상담, 환자관리, 방문서비스, 지역사회 자원 연계), 서비스 제공 목록 조회, 연계 서비스 관리, 공지사항을 처리한다.', bodyPage:'62~89', pdfPage:35, bundle:'b3' },
+  { code:'X-2', title:'Ⅹ-2. 자료제출 시스템 이용방법 — 거점지원기관', summary:'거점지원기관은 의뢰받은 연계 서비스를 관리하고(의뢰 확인·결과 회신), 교육·상담, 방문서비스, 지역사회 자원 연계 등 서비스 제공 내역을 입력하며 제공 목록을 조회한다. 환자를 직접 등록·관리하는 예외 기관은 일차의료기관 메뉴를 함께 쓴다.', bodyPage:'90~101', pdfPage:49, bundle:'b3' },
+  { code:'XI', title:'Ⅺ. 시범사업 성과평가', summary:'시행일로부터 연 단위로 평가해 지표별 점수를 합산하고 등급화한다. 일차의료기관은 인프라·접근성·지속성·조정성·포괄성·건강결과·환자경험을, 거점지원기관은 협력체계 마련과 일차의료 기능 강화 지원 수준을 평가한다. 성과보상금은 일차의료기관 통합수가제 최대 20%·행위별수가제 최대 10%, 거점지원기관 운영지원 보상의 최대 20% 이내에서 차등 지급한다.', bodyPage:'102~106', pdfPage:55, bundle:'b1' },
+  { code:'XII', title:'Ⅻ. 시범사업 준수사항', summary:'기관은 참여기관·수가·본인부담 내역을 게시하고 환자에게 충분히 설명한다. 참여 신청서와 개인정보 동의서는 5년간 보관하며 자료제출·현장검증에 협조하고 준수사항 이행약정을 체결한다. 인력·시설 요건 미충족 시 3개월 내 시정 명령, 미이행 시 참여 중단·환수 등 제재를 받는다. 환자는 해지 후 1년간 같은 기관에 재등록할 수 없다.', bodyPage:'107~112', pdfPage:58, bundle:'b1' },
+  { code:'XIII', title:'ⅩⅢ. 사후관리', summary:'복지부·심평원이 선정 요건은 매년, 운영 관련 사항은 반기별(필요 시 수시)로 모니터링한다. 부당행위가 의심되면 사실 확인과 운영위원회 논의를 거쳐 개선 권고·선정 취소 조치를 한다. 효과평가는 복지부·심평원 내부 연구와 외부 연구용역으로 수행한다.', bodyPage:'113~115', pdfPage:61, bundle:'b1' },
+];
+
+const PG_FORM_GROUPS = [
+  { id:'g1', label:'환자 등록·동의' },
+  { id:'g2', label:'진료·평가·방문' },
+  { id:'g3', label:'거점 연계·의뢰' },
+  { id:'g4', label:'행정·변경·보안' },
+];
+
+const PG_FORMS = [
+  { group:'g1', no:'제1호', name:'시범사업 참여 신청서(환자용)', when:'환자가 시범사업 참여를 신청할 때 — 등록 첫 단계에서 작성(나의건강기록 앱 가입 여부 확인 포함)', bodyPage:'116', pdfPage:62 },
+  { group:'g1', no:'제2호', name:'개인정보 수집·이용 및 제3자 제공 동의서(시범사업 서비스, 환자용)', when:'환자 등록 시 참여 신청서와 함께 작성 — 개인정보·민감정보 수집·이용 및 제3자 제공 동의', bodyPage:'117~119', pdfPage:63 },
+  { group:'g1', no:'제3호', name:'개인정보 수집·이용 및 제3자 제공 동의서(건강정보요약지, 환자용)', when:'환자 등록 시 건강정보요약지·DUR 조회를 위해 심평원 제출용으로 함께 작성', bodyPage:'120~122', pdfPage:64 },
+  { group:'g4', no:'제4호', name:'운영지원금 사용계획서', when:'사업 시작일부터 1개월 이내 제출 — 3년간 연차별 운영지원금 사용계획(변경 시 해당 연차 개시 1개월 전)', bodyPage:'123~124', pdfPage:66 },
+  { group:'g4', no:'제5호', name:'운영지원금 정산보고서', when:'매 사업연도 종료 후 2개월 이내 제출 — 집행 실적과 지출 증빙 첨부', bodyPage:'125~126', pdfPage:67 },
+  { group:'g2', no:'제6호', name:'포괄평가 및 계획수립 서식', when:'환자 등록 직후 연 1회 — 자가문진·임상검사 결과를 바탕으로 포괄평가와 1년 관리계획을 세울 때', bodyPage:'127~129', pdfPage:68 },
+  { group:'g2', no:'제7호', name:'환자 자가문진 서식', when:'포괄평가 전 환자가 직접 작성 — 건강상태·생활습관 문진(흡연·음주·운동·식습관 등)', bodyPage:'130~131', pdfPage:69 },
+  { group:'g2', no:'제8호', name:'환자 모니터링 서식', when:'질환·건강상태에 따라 정기적으로 임상검사 수치를 확인·기록할 때(혈압·혈당·지질·신기능 등)', bodyPage:'132', pdfPage:70 },
+  { group:'g2', no:'제9호', name:'교육·상담 서식', when:'주치의·다학제팀이 1:1 또는 1:N 교육·상담을 제공할 때마다(질환·약물·생활습관·정신건강 등)', bodyPage:'133', pdfPage:71 },
+  { group:'g2', no:'제10호', name:'환자관리 서식', when:'전화·화상·메시지 등 비대면으로 환자 상태를 확인·관리할 때마다(야간·휴일 구분 포함)', bodyPage:'134', pdfPage:71 },
+  { group:'g2', no:'제11호', name:'방문서비스 서식', when:'거동불편 환자의 자택에 방문진료·방문간호를 제공한 경우 — 이동·소요시간, 방문 사유·조치 기록', bodyPage:'135', pdfPage:72 },
+  { group:'g3', no:'제12호', name:'지역사회 자원 연계 서식', when:'치매안심센터·정신건강복지센터·장기요양·일상생활돌봄 등 지역사회 자원에 연계할 때', bodyPage:'136', pdfPage:72, linkToLocal:true },
+  { group:'g3', no:'제13호', name:'연계 서비스 의뢰서', when:'일차의료기관이 거점지원기관에 교육·상담·방문진료·방문간호·지역사회 연계를 의뢰할 때', bodyPage:'137', pdfPage:73 },
+  { group:'g3', no:'제14호', name:'연계 서비스 결과 회신서', when:'거점지원기관이 의뢰받은 서비스의 제공 결과와 향후 계획을 일차의료기관에 회신할 때', bodyPage:'138', pdfPage:73 },
+  { group:'g4', no:'제15-1호', name:'정보시스템 수정요청서(일차의료기관)', when:'자료제출 시스템에 최종제출한 서식을 수정해야 할 때 — 일차의료기관이 심평원에 요청', bodyPage:'139', pdfPage:74 },
+  { group:'g4', no:'제15-2호', name:'정보시스템 수정요청서(거점지원기관)', when:'자료제출 시스템에 최종제출한 서식을 수정해야 할 때 — 거점지원기관이 심평원에 요청', bodyPage:'140', pdfPage:74 },
+  { group:'g4', no:'제16호', name:'시범사업 참여 변경/해지 신청서(환자용)', when:'환자가 주치의·기관 변경 또는 참여 해지를 요청할 때 — 해지 후 1년간 동일 기관 재등록 불가', bodyPage:'141', pdfPage:75 },
+  { group:'g4', no:'제17호', name:'시범사업 참여기관 변경 신청서(의료기관용)', when:'요양기호 변경·재개업 등 참여기관 정보를 변경할 때 — 심평원에 제출', bodyPage:'142', pdfPage:75 },
+  { group:'g4', no:'제18호', name:'시범사업 지정 철회 요청서', when:'기관이 사업 수행이 어려워 참여를 철회할 때 — 복지부 사전협의 후 승인 신청', bodyPage:'143', pdfPage:76 },
+  { group:'g4', no:'제19호', name:'시범사업 이의신청서', when:'평가·지정 등 결과 통보에 이의가 있을 때 — 증빙자료를 반드시 첨부', bodyPage:'144', pdfPage:76 },
+  { group:'g4', no:'제20호', name:'보안서약서(의료기관용)', when:'시범사업 참여 시 개인정보·자료의 누설 금지와 유출 방지를 서약할 때', bodyPage:'145', pdfPage:77 },
+  { group:'g4', no:'제21호', name:'운영위원회 청렴서약서', when:'운영위원회 위원이 직무 수행 시 청렴·비밀유지를 서약할 때', bodyPage:'146', pdfPage:77 },
+  { group:'g4', no:'제22호', name:'운영위원회 제척·기피·회피 신청(확인)서', when:'운영위원회 심의 대상 기관과 이해관계가 있을 때 — 제척·기피·회피 사유를 신청·확인', bodyPage:'147', pdfPage:78 },
+];
+
+const PG_QA = [
+  { id:'1-1', q:'거점지원기관의 역할은 무엇인가요?', a:"다학제 팀(의사 겸직 1인·간호사 전담 1인·그 외 전담 1인, 3인 이상)을 구성해 지역 내 일차의료기관과 협력체계를 맺고, 전문 교육·상담, 방문서비스 지원, 사례회의, 지역사회 돌봄자원 연계를 지원한다. 원칙적으로 참여 환자를 직접 등록할 수 없으며(의원 또는 군 지역 보건소·보건의료원은 인력 요건 충족 시 예외), 협력기관의 의뢰에 대응한다.", bodyPage:149, pdfPage:79 },
+  { id:'1-2', q:'사업 참여 중 사업 유형이나 보상 방식을 변경할 수 있나요?', a:'사업 기간 중 사업 유형 변경은 불가능하다. 참여 일차의료기관은 통합수가제 또는 행위별수가제 중 하나를 선택해 유지해야 하며, 보상 방식 변경은 변경 필요성과 운영 상황을 종합해 운영위원회 검토를 거칠 수 있다.', bodyPage:149, pdfPage:79 },
+  { id:'2-1', q:'고혈압·당뇨병 등록관리사업과 중복참여가 가능한가요?', a:'의료기관은 고혈압·당뇨병 등록관리사업을 포함한 유사사업에 중복참여할 수 있으나, 환자는 유사사업에 중복참여할 수 없다. 다만 환자가 해당 사업의 진료비·약제비 지원을 받지 않는 경우에는 예외적으로 중복참여가 가능하다.', bodyPage:151, pdfPage:80 },
+  { id:'2-7', q:'환자는 시범사업 참여를 해지할 수 있나요?', a:"환자가 해지 의사를 밝히면 제16호 서식(참여 변경/해지 신청서)을 작성해 참여기관에 제출하고, 참여기관은 서류를 보관한 뒤 자료제출 시스템에서 '대상자 종료' 처리한다. 해지(대상자 종료)일부터 1년간 같은 기관에 재등록할 수 없다.", bodyPage:152, pdfPage:80 },
+  { id:'3-6', q:'HCC 통합수가(연간)가 공모 시점과 비교해 차이가 발생한 이유는 무엇인가요?', a:'HCC 모델링 연구 결과가 확정되어 이를 반영한 연간 수가 조정이 있었기 때문이다. 예: 진료서비스 보상 1분위 48,507원→46,800원, 4분위 207,273원→197,160원(통합수가제 선택 기관).', bodyPage:156, pdfPage:82 },
+  { id:'4-2', q:'거점지원기관은 운영지원 보상 외에 통합수가 등 다른 보상도 받을 수 있나요?', a:'거점지원기관은 운영지원 보상 외에 성과평가 결과에 따라 운영지원 보상 금액의 최대 20% 이내에서 성과 보상을 받을 수 있다. 통합수가는 등록 환자를 관리하는 일차의료기관에 지급되며 거점지원기관에는 지급되지 않는다. 방문진료·방문간호를 제공한 경우에는 별도 방문서비스 수가를 산정할 수 있다.', bodyPage:157, pdfPage:83 },
+  { id:'5-2', q:'시범사업 참여를 위한 교육은 언제까지 이수해야 하나요?', a:'시범사업 시작(환자 등록) 전까지 이수하면 된다. 온라인 사이트(primary.hunet.co.kr)에서 상시 수강할 수 있고 분할 수강도 가능하다. 교육 과정은 의사·다학제팀 7시간, 간호사 6시간이며 참여 전 1회 100% 이수하면 된다.', bodyPage:159, pdfPage:84 },
+  { id:'6-1', q:'일차의료 통합관리료는 언제부터 산정할 수 있나요?', a:"제1호 신청서와 제2·3호 동의서를 작성한 등록 환자에게 '일차의료 통합관리'를 실시한 경우에 산정한다. 등록 환자를 대상으로 '포괄평가 및 계획수립'이 완료된 날부터 1년 동안 산정할 수 있다.", bodyPage:161, pdfPage:85 },
+  { id:'6-3', q:'통합수가제(HCC)를 선택한 경우 환자가 내원할 때마다 청구해야 하나요?', a:'HCC 통합수가제는 개별 진료행위 보상을 정액으로 보상하는 방식이다. 등록 환자는 HCC 분위에 따라 매월 말일 기준으로 관리기간 1년 동안 월 1회 통합수가를 산정할 수 있다(내원하지 않은 달도 가능). 내원 진료는 행위별수가로 청구하되 보험자부담금은 통합수가로 대체지급되어 0원 처리되고(진료형태 K, MT002 S053), 환자 본인부담금은 법정 본인부담률대로 환자가 부담한다. 방문진료·방문간호는 별도 청구한다.', bodyPage:162, pdfPage:85 },
+  { id:'6-7', q:'포괄평가 및 계획수립을 위해 반드시 환자가 의료기관에 내원해야 하나요?', a:'원칙적으로 주치의가 환자 상태를 정확히 판단해야 하므로 환자가 의료기관에 내원해야 한다. 다만 거동불편 등 부득이한 사유로 사전 상담이 이루어진 뒤 주치의 판단에 따라 방문진료를 통해 포괄평가 및 계획수립을 할 수 있다.', bodyPage:164, pdfPage:86 },
+  { id:'6-10', q:'방문진료와 방문간호를 같은 날 실시한 경우 두 수가를 동시 산정할 수 있나요?', a:"의사와 간호사가 함께 방문해 같은 날 방문진료와 방문간호를 실시한 경우 '방문진료료'와 '방문간호료'를 각각 산정할 수 있다. 다만 환자별 방문료 산정 가능 횟수 18회에서 각각 차감된다.", bodyPage:165, pdfPage:87 },
+  { id:'7-1', q:'시범사업 참여 환자의 본인부담률은 어떻게 되나요?', a:'진료서비스(진찰·검사·처치 등)는 참여기관의 보상 방식과 무관하게 내원 시 발생하는 행위별 수가의 법정 본인부담률을 적용받는다. 일차의료서비스(일차의료 기능강화료 등)는 모든 참여기관이 같은 형태로 보상받으며 환자 본인부담은 없다.', bodyPage:174, pdfPage:91 },
+  { id:'7-3', q:'방문료의 본인부담률은 어떻게 되나요?', a:'방문진료료·방문간호료의 본인부담률은 요양기관 종별과 무관하게 동일하다. 건강보험 가입자·피부양자는 요양급여비용 총액의 30%, 차상위 1·2종 및 의료급여 1·2종 수급권자는 5%를 부담한다.', bodyPage:175, pdfPage:92 },
+  { id:'8-1', q:'시범사업 자료제출 시스템을 이용하려면 어떻게 해야 하나요?', a:'심평원 ➊요양기관업무포털(biz.hira.or.kr) 또는 ➋시범사업 자료제출 시스템(aq.hira.or.kr/hira_mc)에 요양기관 공동인증서로 로그인해 [시범사업서식관리] > [재택의료·주치의시범사업] 메뉴를 쓴다. 일차의료기관용·거점지원기관용 메뉴가 따로 있다.', bodyPage:176, pdfPage:92 },
+  { id:'8-4', q:'시범사업 자료제출 시스템에 입력한 서비스 내역을 수정할 수 있나요?', a:"모든 서식은 최종제출 전 임시저장(작성중) 상태에서만 수정할 수 있고, 최종제출 상태에서는 수정할 수 없다. 다만 심사결정 전 사항은 '정보시스템 수정요청서(제15-1호·제15-2호 서식)'를 작성해 심평원 담당자에게 FAX로 요청한다.", bodyPage:177, pdfPage:93 },
+];
+
+const PG_SUGGESTED = ['1-1','2-7','6-1','6-3','7-1','7-3','8-4','5-2','4-2','6-7'];
+
+const PG_KEYWORD_MAP = {
+  '본인부담':['7-1','7-3'], '본인부담금':['7-1','7-3'], '본인부담률':['7-1','7-3'],
+  '수정요청서':['8-4'], '수정':['8-4'],
+  '방문료':['VIII-1','7-3','6-10'], '방문진료':['VIII-1','6-10'], '방문간호':['VIII-1','6-10'],
+  '해지':['2-7'], '재등록':['2-7'],
+  '교육':['VI','5-2'], '이수':['VI','5-2'],
+  '청구':['IX-1','IX-2'], '산정':['VIII-1','VIII-2','6-1'],
+  '운영지원금':['V'], '정산':['V'],
+  '거점':['1-1','4-2','X-2'], '다학제':['1-1'],
+  '교육이수':['5-2'], '통합수가':['6-3','4-2'],
+};
+
+function pgEsc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function pgChapterCardHTML(ch){
+  return `<div class="pg-card">
+    <div class="pg-card-hd"><span class="pg-card-code">${ch.code}</span><span class="pg-card-pages">본문 ${ch.bodyPage}쪽</span></div>
+    <div class="pg-card-title">${ch.title.replace(/^[^.]*\.\s*/,'')}</div>
+    <div class="pg-card-summary">${ch.summary}</div>
+    <div class="pg-card-ft">${pgPdfLink(ch.pdfPage)}</div>
+  </div>`;
+}
+
+function pgRenderChapters(bundleId){
+  const el = document.getElementById('pg-chapters-grid');
+  if(!el) return;
+  const list = (!bundleId || bundleId==='all') ? PG_CHAPTERS : PG_CHAPTERS.filter(c=>c.bundle===bundleId);
+  el.innerHTML = list.map(pgChapterCardHTML).join('');
+}
+
+function pgBundleFilter(id, btn){
+  document.querySelectorAll('.pg-bundle-chip').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  pgRenderChapters(id);
+}
+
+function pgFormCardHTML(f){
+  const localLink = f.linkToLocal ? `<span class="pg-card-local" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-form').scrollIntoView({behavior:'smooth'})">📋 포털 내 연계서식 보기 ›</span>` : '';
+  return `<div class="pg-card">
+    <div class="pg-card-hd"><span class="pg-card-code">[별지 ${f.no}]</span><span class="pg-card-pages">본문 ${f.bodyPage}쪽</span></div>
+    <div class="pg-card-title">${f.name}</div>
+    <div class="pg-card-summary">${f.when}</div>
+    <div class="pg-card-ft">${pgPdfLink(f.pdfPage, '해당 서식 쪽 열기')}${localLink}</div>
+  </div>`;
+}
+
+function pgRenderForms(groupId){
+  const el = document.getElementById('pg-forms-grid');
+  if(!el) return;
+  const list = (!groupId || groupId==='all') ? PG_FORMS : PG_FORMS.filter(f=>f.group===groupId);
+  el.innerHTML = list.map(pgFormCardHTML).join('');
+}
+
+function pgFormFilter(id, btn){
+  document.querySelectorAll('.pg-form-chip').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  pgRenderForms(id);
+}
+
+function pgRenderChips(){
+  const el = document.getElementById('pg-chips');
+  if(!el) return;
+  el.innerHTML = PG_SUGGESTED.map(id=>{
+    const qa = PG_QA.find(x=>x.id===id);
+    if(!qa) return '';
+    return `<button class="pg-chip" onclick="pgAskChip('${id}')">${qa.q}</button>`;
+  }).join('');
+}
+
+function pgAskChip(id){
+  const qa = PG_QA.find(x=>x.id===id);
+  if(!qa) return;
+  const input = document.getElementById('pg-search-input');
+  if(input) input.value = qa.q;
+  pgSearch(qa.q);
+  document.getElementById('pg-search-results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function pgQaResultHTML(qa){
+  return `<div class="pg-result-card">
+    <div class="pg-result-kind">Q&amp;A ${qa.id}</div>
+    <div class="pg-result-q">${qa.q}</div>
+    <div class="pg-result-a">${qa.a}</div>
+    <div class="pg-result-ft">근거: 부록 Q&amp;A ${qa.id} · 본문 ${qa.bodyPage}쪽 · ${pgPdfLink(qa.pdfPage)}</div>
+  </div>`;
+}
+
+function pgChapterResultHTML(ch){
+  return `<div class="pg-result-card">
+    <div class="pg-result-kind">지침 ${ch.code}</div>
+    <div class="pg-result-q">${ch.title}</div>
+    <div class="pg-result-a">${ch.summary}</div>
+    <div class="pg-result-ft">근거: 본문 ${ch.bodyPage}쪽 · ${pgPdfLink(ch.pdfPage)}</div>
+  </div>`;
+}
+
+function pgFormResultHTML(f){
+  return `<div class="pg-result-card">
+    <div class="pg-result-kind">서식 ${f.no}</div>
+    <div class="pg-result-q">${f.name}</div>
+    <div class="pg-result-a">${f.when}</div>
+    <div class="pg-result-ft">근거: 별지 ${f.no} · 본문 ${f.bodyPage}쪽 · ${pgPdfLink(f.pdfPage, '해당 서식 쪽 열기')}</div>
+  </div>`;
+}
+
+function pgSearch(query){
+  const el = document.getElementById('pg-search-results');
+  if(!el) return;
+  const q = (query||'').trim().toLowerCase();
+  if(!q){ el.innerHTML = ''; return; }
+
+  const matchedCodes = new Set();
+  const matchedQaIds = new Set();
+  Object.keys(PG_KEYWORD_MAP).forEach(kw=>{
+    if(q.includes(kw.toLowerCase())){
+      PG_KEYWORD_MAP[kw].forEach(id=>{
+        if(/^\d/.test(id)) matchedQaIds.add(id); else matchedCodes.add(id);
+      });
+    }
+  });
+
+  const chapterHits = PG_CHAPTERS.filter(c=> matchedCodes.has(c.code) || (c.title+' '+c.summary).toLowerCase().includes(q));
+  const formHits = PG_FORMS.filter(f=> (f.name+' '+f.when+' '+f.no).toLowerCase().includes(q));
+  const qaHits = PG_QA.filter(a=> matchedQaIds.has(a.id) || (a.q+' '+a.a).toLowerCase().includes(q));
+
+  const total = chapterHits.length + formHits.length + qaHits.length;
+  if(total === 0){
+    el.innerHTML = `<div class="pg-empty">🔍 "${pgEsc(query)}"에 대한 결과를 찾지 못했습니다.<br>
+      <span style="font-weight:400;">찾는 내용이 없나요? 운영지침 원문을 직접 확인하시거나, 센터로 문의해 주시면 색인에 보완하겠습니다.</span></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="pg-result-count">검색 결과 ${total}건</div>`
+    + qaHits.map(pgQaResultHTML).join('')
+    + chapterHits.map(pgChapterResultHTML).join('')
+    + formHits.map(pgFormResultHTML).join('');
+}
+
+function pgInit(){
+  const banner = document.getElementById('pg-meta-asof');
+  if(banner) banner.textContent = PG_META.guidelineAsOf;
+  const banner2 = document.getElementById('pg-meta-reflected');
+  if(banner2) banner2.textContent = PG_META.reflectedAt;
+  pgRenderChips();
+  pgRenderChapters('all');
+  pgRenderForms('all');
+}
