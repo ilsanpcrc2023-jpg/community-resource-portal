@@ -131,36 +131,14 @@
   </div>
 </div>
 
-<!-- ──────── 지역 선택 (지도+목록, 전국 공통 기관 연락처 카드 자리를 대체) ──────── -->
-<div class="region-inline-wrap" style="margin-bottom:18px;">
-  <div class="chk-card">
-    <div class="chk-hd"><h3>🗺️ 지역을 선택하세요</h3><p>지도나 목록에서 지역을 선택하면 해당 지역 페이지로 이동합니다</p></div>
-    <div class="chk-body">
-      <div class="region-modal-body" style="padding:0;">
-        <div class="region-modal-map-wrap">
-          <svg class="region-map-svg" viewBox="0 0 300 410" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-          <div class="region-pin active" style="left:35.9%;top:18.3%;" onclick="pickRegion('고양시', true, '/')"><span class="region-dot"></span><span class="region-label">고양시</span></div>
-          <div class="region-pin" style="left:38.7%;top:19.5%;" onclick="pickRegion('서울 성북구', true, '/seongbuk/')"><span class="region-dot"></span><span class="region-label">성북구</span></div>
-          <div class="region-pin" style="left:34.4%;top:20.4%;" onclick="pickRegion('인천 계양구', true, '/gyeyang/')"><span class="region-dot"></span><span class="region-label">계양구</span></div>
-          <div class="region-pin" style="left:40.7%;top:50.5%;" onclick="pickRegion('전북 전주시', true, '/jeonju/')"><span class="region-dot"></span><span class="region-label">전주시</span></div>
-          <div class="region-pin" style="left:37.1%;top:61.9%;" onclick="pickRegion('광주광역시 북구', true, '/gwangju-buk/')"><span class="region-dot"></span><span class="region-label">광주 북구</span></div>
-          <div class="region-pin" style="left:35.3%;top:62.5%;" onclick="pickRegion('광주광역시 광산구', true, '/gwangju-gwangsan/')"><span class="region-dot"></span><span class="region-label">광산구</span></div>
-          <div class="region-pin" style="left:69.6%;top:63.2%;" onclick="pickRegion('부산 서구', true, '/busan-seogu/')"><span class="region-dot"></span><span class="region-label">부산 서구</span></div>
-          <div class="region-pin" style="left:31.2%;top:91.2%;" onclick="pickRegion('제주도', true, '/jeju/')"><span class="region-dot"></span><span class="region-label">제주도</span></div>
-        </div>
-        <div class="region-modal-list">
-          <div class="region-list-row active" onclick="pickRegion('고양시', true, '/')"><div class="region-list-left"><span class="region-list-name">📍 고양시</span><span class="region-list-sub">거점: 국민건강보험 일산병원 · 협력의원 12곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('서울 성북구', true, '/seongbuk/')"><div class="region-list-left"><span class="region-list-name">서울 성북구</span><span class="region-list-sub">거점: 돌봄의원 · 협력의원 11곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('인천 계양구', true, '/gyeyang/')"><div class="region-list-left"><span class="region-list-name">인천 계양구</span><span class="region-list-sub">거점: 인천세종병원 · 협력의원 12곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('전북 전주시', true, '/jeonju/')"><div class="region-list-left"><span class="region-list-name">전북 전주시</span><span class="region-list-sub">거점: 전주예수병원 · 협력의원 11곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('광주광역시 북구', true, '/gwangju-buk/')"><div class="region-list-left"><span class="region-list-name">광주광역시 북구</span><span class="region-list-sub">거점: 북구보건소 · 협력의원 20곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('광주광역시 광산구', true, '/gwangju-gwangsan/')"><div class="region-list-left"><span class="region-list-name">광주광역시 광산구</span><span class="region-list-sub">거점: 우리동네의원 · 협력의원 7곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('부산 서구', true, '/busan-seogu/')"><div class="region-list-left"><span class="region-list-name">부산 서구</span><span class="region-list-sub">거점: 삼육부산병원 · 협력의원 12곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-          <div class="region-list-row" onclick="pickRegion('제주도', true, '/jeju/')"><div class="region-list-left"><span class="region-list-name">제주도</span><span class="region-list-sub">거점: 제주의료원 · 협력의원 15곳</span></div><span class="region-list-badge ok">● 이용 중</span></div>
-        </div>
-      </div>
-    </div>
+<!-- ──────── 지역 식별 배너 (클릭 시 지역 선택 모달) ──────── -->
+<div class="region-id-band" onclick="toggleRegionPanel(event)">
+  <img src="data/images/goyang_logo.jpg" class="rid-icon" alt="국민건강보험 일산병원">
+  <div class="rid-text">
+    <div class="rid-name">고양시</div>
+    <div class="rid-sub">지역사회 자원 연계 포털</div>
   </div>
+  <span class="rid-switch">다른 지역 보기 ▾</span>
 </div>
 
 <!-- ──────── TABS ──────── -->

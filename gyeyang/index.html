@@ -136,24 +136,15 @@
   </div>
 </div>
 
-<!-- ──────── 지역 선택 (가로 칩 + 지도 아이콘) ──────── -->
-<div class="region-chip-band">
-  <div class="region-chip-band-inner">
-    <span class="rcb-label">📍 지역 선택</span>
-    <div class="rcb-chips">
-      <button class="rcb-chip" onclick="pickRegion('고양시', true, '/')">고양시</button>
-      <button class="rcb-chip" onclick="pickRegion('서울 성북구', true, '/seongbuk/')">성북구</button>
-      <button class="rcb-chip active" onclick="pickRegion('인천 계양구', true, '/gyeyang/')">계양구</button>
-      <button class="rcb-chip" onclick="pickRegion('전북 전주시', true, '/jeonju/')">전주시</button>
-      <button class="rcb-chip" onclick="pickRegion('광주광역시 북구', true, '/gwangju-buk/')">광주 북구</button>
-      <button class="rcb-chip" onclick="pickRegion('광주광역시 광산구', true, '/gwangju-gwangsan/')">광산구</button>
-      <button class="rcb-chip" onclick="pickRegion('부산 서구', true, '/busan-seogu/')">부산 서구</button>
-      <button class="rcb-chip" onclick="pickRegion('제주도', true, '/jeju/')">제주도</button>
-    </div>
-    <button class="rcb-map-btn" onclick="toggleRegionPanel(event)" title="지도로 보기">🗺️</button>
+<!-- ──────── 지역 식별 배너 (클릭 시 지역 선택 모달) ──────── -->
+<div class="region-id-band" onclick="toggleRegionPanel(event)">
+  <img src="data/images/gyeyang_symbol.png" class="rid-icon" alt="인천 계양구 심벌마크">
+  <div class="rid-text">
+    <div class="rid-name">인천 계양구</div>
+    <div class="rid-sub">지역사회 자원 연계 포털</div>
   </div>
+  <span class="rid-switch">다른 지역 보기 ▾</span>
 </div>
-
 <!-- ──────── TABS ──────── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
