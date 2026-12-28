@@ -37,15 +37,22 @@ function openModal(key) {
 function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; }
 function closeModalOnBg(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
 
-/* 지역 선택 지도 (헤더) — 실제 행정구역 SVG 지도 + 팝업 */
+/* 지역 선택 지도 (헤더) — 실제 행정구역 SVG 지도 + 가시적인 8개 지역명 */
+const REGION_MAP_MARKS = [{"key":"goyang","dot":[132.7,75.03],"line":"M132.7 75.03 L110 51.25"},{"key":"seongbuk","dot":[141.1,79.95],"line":"M141.1 79.95 L180 78"},{"key":"gyeyang","dot":[128.2,83.64],"line":"M128.2 83.64 L103 106"},{"key":"jeonju","dot":[147.1,207.05],"line":"M147.1 207.05 L194.4 194.75"},{"key":"gwangju","dot":[136.3,253.79],"line":"M136.3 253.79 L146 283 L146 295"},{"key":"gwangsan","dot":[130.9,256.25],"line":"M130.9 256.25 L105 234"},{"key":"busan","dot":[233.8,259.12],"line":"M233.8 259.12 L247 278.8"},{"key":"jeju","dot":[118.6,373.92],"line":"M118.6 373.92 L162 373.1"}];
 function renderKrMap(){
   document.querySelectorAll('.region-map-svg').forEach(svg => {
-    if(!svg.dataset.filled){
-      svg.innerHTML = KR_MAP_PATHS;
-      svg.dataset.filled = '1';
-    }
+    if(svg.dataset.filled) return;
+    const wrap = svg.closest('.region-modal-map-wrap');
+    if(!wrap) return;
+    const selected = wrap.querySelector('.region-map-label[aria-current="page"]')?.dataset.regionKey;
+    const leaders = REGION_MAP_MARKS.map(m => '<path class="'+(m.key===selected?'active':'')+'" d="'+m.line+'"/>').join('');
+    const dots = REGION_MAP_MARKS.map(m => '<circle class="'+(m.key===selected?'active':'')+'" cx="'+m.dot[0]+'" cy="'+m.dot[1]+'" r="'+(m.key===selected?5:4)+'"/>').join('');
+    svg.innerHTML = '<g transform="translate(25 0)">'+KR_MAP_PATHS+'</g><g class="region-map-leaders">'+leaders+'</g><g class="region-map-dots">'+dots+'</g>';
+    svg.dataset.filled = '1';
   });
 }
+let regionPanelTrigger = null;
+let regionPanelPreviousOverflow = '';
 function toggleRegionPanel(e){
   if(e) e.stopPropagation();
   const overlay = document.getElementById('regionPanelOverlay');
@@ -53,15 +60,22 @@ function toggleRegionPanel(e){
   const open = overlay.classList.contains('open');
   if(open){
     overlay.classList.remove('open');
-    document.body.style.overflow = '';
+    document.body.style.overflow = regionPanelPreviousOverflow;
+    document.querySelectorAll('#regionSelBtn,.pcr-region').forEach(btn=>btn.setAttribute('aria-expanded','false'));
+    if(regionPanelTrigger && regionPanelTrigger.isConnected) regionPanelTrigger.focus({preventScroll:true});
+    regionPanelTrigger = null;
   } else {
+    regionPanelTrigger = e?.currentTarget || document.activeElement;
+    regionPanelPreviousOverflow = document.body.style.overflow;
     renderKrMap();
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    document.querySelectorAll('#regionSelBtn,.pcr-region').forEach(btn=>btn.setAttribute('aria-expanded','true'));
+    overlay.querySelector('.region-modal-close')?.focus({preventScroll:true});
   }
 }
 function closeRegionPanelOnBg(e){
-  if(e.target === document.getElementById('regionPanelOverlay')) toggleRegionPanel();
+  if(e.target === document.getElementById('regionPanelOverlay')) toggleRegionPanel(e);
 }
 function pickRegion(name, ready, url){
   if(url){
@@ -80,11 +94,18 @@ function pickRegion(name, ready, url){
   t.style.display = 'block';
 }
 document.addEventListener('keydown', e => {
-  if(e.key==='Escape'){
-    closeModal();
-    const overlay = document.getElementById('regionPanelOverlay');
-    if(overlay && overlay.classList.contains('open')) toggleRegionPanel();
+  const overlay = document.getElementById('regionPanelOverlay');
+  if(overlay && overlay.classList.contains('open')){
+    if(e.key==='Escape'){ e.preventDefault(); toggleRegionPanel(); return; }
+    if(e.key==='Tab'){
+      const items = [...overlay.querySelectorAll('button:not([disabled]), a[href]')];
+      const first = items[0], last = items[items.length-1];
+      if(e.shiftKey && (document.activeElement===first || !overlay.contains(document.activeElement))){e.preventDefault();last?.focus();}
+      else if(!e.shiftKey && (document.activeElement===last || !overlay.contains(document.activeElement))){e.preventDefault();first?.focus();}
+    }
+    return;
   }
+  if(e.key==='Escape') closeModal();
 });
 
 /* ══════════════════════════════

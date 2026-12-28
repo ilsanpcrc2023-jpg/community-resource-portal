@@ -24,39 +24,64 @@ header{background:white;color:var(--text);padding:0 28px;display:flex;align-item
 .h-badge:hover{background:rgba(13,108,176,.16);}
 .h-btn{background:var(--gray-100);border:1px solid var(--gray-200);color:var(--text);font-size:12px;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer;text-decoration:none;transition:.2s;}
 .h-btn:hover{background:var(--gray-200);}
-.region-modal-overlay{display:none;position:fixed;inset:0;background:rgba(20,30,45,.55);z-index:300;align-items:center;justify-content:center;padding:20px;}
+/* ── 지역 선택 지도: 8개 지역명 상시 표시 ── */
+.region-modal-overlay{display:none;position:fixed;inset:0;background:rgba(20,30,45,.55);z-index:300;align-items:center;justify-content:center;padding:16px;}
 .region-modal-overlay.open{display:flex;}
-.region-modal{background:white;border-radius:18px;width:100%;max-width:920px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.3);}
-.region-modal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 12px;}
-.region-modal-hd h3{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px;}
-.region-modal-hd p{font-size:11.5px;color:var(--gray-400);}
-.region-modal-close{background:var(--gray-100);border:none;width:30px;height:30px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--gray-400);flex-shrink:0;}
-.region-modal-body{display:flex;gap:20px;padding:4px 24px 20px;flex-wrap:wrap;}
-.region-modal-map-wrap{position:relative;flex:0 0 320px;max-width:100%;background:#f6f8fb;border-radius:12px;border:1px solid var(--gray-200);overflow:hidden;aspect-ratio:300/410;}
-.region-map-svg{position:absolute;inset:0;width:100%;height:100%;}
-.kr-province{fill:#dbe6ef;stroke:#b9cada;stroke-width:0.6;}
-.region-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;z-index:1;}
-.region-dot{display:block;width:10px;height:10px;border-radius:50%;background:#c3cad2;border:2px solid white;box-shadow:0 2px 5px rgba(0,0,0,.15);}
-.region-pin.active .region-dot{width:14px;height:14px;background:var(--teal);}
-.region-label{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:9px;font-weight:700;color:var(--navy);background:white;padding:2px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2;}
-.region-pin:hover .region-label,.region-pin.active .region-label{display:block;}
-.region-modal-list{flex:1 1 320px;min-width:260px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;}
-.region-list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--gray-200);border-radius:10px;cursor:pointer;transition:.15s;}
-.region-list-row:hover{border-color:var(--teal);background:rgba(42,127,127,.04);}
-.region-list-row.active{border-color:var(--teal);background:rgba(42,127,127,.07);}
-.region-list-name{font-size:12.5px;font-weight:700;color:var(--navy);display:block;}
-.region-list-sub{font-size:10px;color:var(--gray-400);font-weight:500;margin-top:2px;}
+.region-modal{background:white;border-radius:18px;width:100%;max-width:960px;max-height:90vh;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(0,0,0,.26);}
+.region-modal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 24px 14px;position:sticky;top:0;z-index:5;background:white;border-radius:18px 18px 0 0;border-bottom:1px solid #edf1f3;}
+.region-modal-hd h3{font-size:20px;font-weight:800;color:#24475b;letter-spacing:-.035em;margin:0 0 4px;}
+.region-modal-hd p{font-size:13px;color:#596c78;line-height:1.5;}
+.region-modal-close{background:#edf3f5;border:1px solid #dbe5e9;width:36px;height:36px;border-radius:9px;font-size:16px;cursor:pointer;color:#436373;flex-shrink:0;}
+.region-modal-close:hover{background:#dce9ed;}
+.region-modal-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:16px 24px 14px;align-items:start;}
+.region-modal-map-wrap{position:relative;width:100%;min-width:0;background:#eff5f7;border-radius:12px;border:1px solid #dbe7eb;overflow:hidden;aspect-ratio:360/410;}
+.region-map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.kr-province{fill:#d7e5e9;stroke:#94afb9;stroke-width:.72;stroke-linejoin:round;}
+.region-map-leaders path{stroke:#648994;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+.region-map-leaders path.active{stroke:#17566a;stroke-width:1.5;}
+.region-map-dots circle{fill:#4e8189;stroke:white;stroke-width:1.6;}
+.region-map-dots circle.active{fill:#17566a;stroke:white;stroke-width:2.2;}
+.region-map-label{position:absolute;left:var(--label-x);top:var(--label-y);transform:translate(var(--label-shift,0%),-50%);display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:32px;padding:6px 9px;border:1px solid #b6c9cf;border-radius:7px;background:white;color:#25495b;font-size:clamp(11px,1.52vw,13px);line-height:1.2;font-weight:700;text-decoration:none;box-shadow:0 2px 4px rgba(41,78,97,.06);z-index:2;transition:background .15s,border-color .15s;}
+.region-map-label.active{color:white;background:#285d6c;border-color:#285d6c;box-shadow:0 2px 5px rgba(39,74,91,.15);}
+.region-map-label:not(.active):hover{border-color:#285d6c;background:#e7f0f1;}
+.region-map-label:focus-visible,.region-list-row:focus-visible,.region-modal-close:focus-visible{outline:3px solid #317c94;outline-offset:2px;}
+.region-modal-list{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.region-list-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;color:#314e60;font-size:14px;line-height:1.4;margin:0 0 2px;}
+.region-list-heading span{font-size:11px;color:#316b72;font-weight:600;}
+.region-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #dce6e9;border-radius:9px;background:white;text-decoration:none;color:#203749;min-height:52px;transition:.15s;}
+.region-list-row:hover{border-color:#54888e;background:#f5f9f9;}
+.region-list-row.active{border-color:#54888e;background:#eaf3f3;}
+.region-list-name{font-size:14px;font-weight:700;color:#24475b;display:block;line-height:1.4;}
+.region-list-sub{font-size:12px;color:#596c78;font-weight:500;line-height:1.45;margin-top:3px;overflow-wrap:anywhere;}
 .region-list-left{display:flex;flex-direction:column;min-width:0;}
-.region-list-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
-.region-list-badge.ok{background:rgba(45,122,79,.1);color:#2d7a4f;}
-.region-list-badge.pending{background:rgba(200,146,26,.12);color:#8a5a12;}
+.region-list-arrow{font-size:19px;font-weight:700;color:#6b8792;flex-shrink:0;}
+.region-list-row.active .region-list-arrow{color:#255d67;}
 .region-toast{margin:0 24px 16px;padding:10px 14px;border-radius:9px;font-size:11.5px;font-weight:700;line-height:1.5;}
 .region-toast.ok{background:rgba(45,122,79,.08);border:1px solid rgba(45,122,79,.3);color:#2d7a4f;}
 .region-toast.pending{background:rgba(200,146,26,.1);border:1px solid rgba(200,146,26,.35);color:#8a5a12;}
-.region-panel-note{margin:0 24px 20px;font-size:10px;color:var(--gray-400);line-height:1.5;}
-@media (max-width:640px){
-  .region-modal-body{flex-direction:column;}
-  .region-modal-map-wrap{flex:none;width:100%;}
+.region-panel-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 24px 20px;font-size:11px;color:#647884;line-height:1.5;}
+.region-panel-note span{display:inline-flex;align-items:center;gap:5px;}
+.region-panel-note i{display:inline-block;border-radius:50%;width:9px;height:9px;background:#4e8189;}
+.region-panel-note i.current{background:#285d6c;outline:2px solid #c3d7dc;}
+.region-panel-note small{font-size:11px;color:#647884;margin-left:auto;}
+@media(max-width:700px){
+  .region-modal-overlay{padding:8px;}
+  .region-modal{max-height:calc(100dvh - 16px);border-radius:14px;}
+  .region-modal-hd{padding:14px 12px 12px;border-radius:14px 14px 0 0;}
+  .region-modal-hd h3{font-size:18px;}.region-modal-hd p{font-size:12px;}
+  .region-modal-body{grid-template-columns:1fr;padding:12px;gap:14px;}
+  .region-modal-map-wrap{max-width:440px;justify-self:center;}
+  .region-map-label{min-height:33px;padding:6px 7px;}
+  .region-modal-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .region-list-heading{grid-column:1/-1;}
+  .region-list-row{padding:9px 8px;min-height:62px;gap:4px;}
+  .region-list-name{font-size:13px;}.region-list-sub{font-size:11px;}
+  .region-panel-note{margin:0 12px 14px;}.region-panel-note small{margin-left:0;flex-basis:100%;}
+}
+@media(max-width:360px){
+  .region-modal-hd{padding:12px 10px;}.region-modal-body{padding:10px;}
+  .region-map-label{font-size:11px;padding:6px 5px;}
+  .region-list-row{padding:8px 7px;}
 }
 
 /* ── HERO ── */
