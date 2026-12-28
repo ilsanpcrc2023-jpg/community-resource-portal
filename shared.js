@@ -2251,7 +2251,7 @@ const PG_PDF_URL = '/data/docs/primary_care_innovation_pilot_guideline_2026-09.p
 const PG_META = { guidelineAsOf: '2026.9', reflectedAt: '2026-12-21' };
 
 function pgPdfLink(pdfPage, label){
-  return `<a href="${PG_PDF_URL}#page=${pdfPage}" target="_blank" class="pg-pagelink">${label || ('PDF ' + pdfPage + '쪽 열기')} ›</a>`;
+  return `<a href="${PG_PDF_URL}#page=${pdfPage}" target="_blank" rel="noopener" class="pg-pagelink">${label || ('PDF ' + pdfPage + '쪽 열기')} ›</a>`;
 }
 
 const PG_BUNDLES = [
@@ -2372,8 +2372,8 @@ function pgRenderChapters(bundleId){
 }
 
 function pgBundleFilter(id, btn){
-  document.querySelectorAll('.pg-bundle-chip').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.pg-bundle-chip').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
   pgRenderChapters(id);
 }
 
@@ -2404,8 +2404,8 @@ function pgRenderForms(groupId){
 }
 
 function pgFormFilter(id, btn){
-  document.querySelectorAll('.pg-form-chip').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.pg-form-chip').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
   pgRenderForms(id);
 }
 
@@ -2455,44 +2455,194 @@ function pgFormResultHTML(f){
   </div>`;
 }
 
-function pgSearch(query){
-  const el = document.getElementById('pg-search-results');
-  if(!el) return;
-  const q = (query||'').trim().toLowerCase();
-  if(!q){ el.innerHTML = ''; return; }
+/* ── 운영지침 검색 중심 워크벤치 (전국 공통) ── */
+const PG_TOPICS = [{"id":"register","label":"환자 등록·해지","desc":"신청·동의·변경·종료","chapters":["II","X-1","XII"],"qa":["2-1","2-7","6-1"],"forms":["제1호","제2호","제3호","제16호"],"icon":"<circle cx=\"10\" cy=\"7\" r=\"3\"/><path d=\"M4 20v-2a6 6 0 0 1 12 0v2M19 8v6m-3-3h6\"/>"},{"id":"assessment","label":"포괄평가","desc":"문진·계획수립","chapters":["III","VIII-1","X-1"],"qa":["6-7","6-1"],"forms":["제6호","제7호"],"icon":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 12l2 2 4-4M9 17h6\"/>"},{"id":"billing","label":"수가·청구","desc":"산정·본인부담·청구","chapters":["VIII-1","IX-1","VIII-2","IX-2"],"qa":["6-1","6-3","7-1","7-3","6-10","3-6","4-2"],"forms":[],"icon":"<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18m-5 5h3M7 6V3h10v3\"/>"},{"id":"visit","label":"방문진료·간호","desc":"방문서비스·기록","chapters":["III","VIII-1","X-1","X-2"],"qa":["6-10","7-3","6-7","4-2"],"forms":["제11호"],"icon":"<path d=\"m3 11 9-8 9 8M5 10v11h14V10M12 12v6m-3-3h6\"/>"},{"id":"submit","label":"자료 제출","desc":"시스템·기록·수정요청","chapters":["X-1","X-2"],"qa":["8-1","8-4"],"forms":["제15-1호","제15-2호","제8호","제9호","제10호","제11호"],"icon":"<path d=\"M7 3h7l5 5v13H5V3h2m7 0v5h5M9 13h6M9 17h6\"/>"},{"id":"hub","label":"거점기관 역할","desc":"협력·의뢰·결과 회신","chapters":["I","II","X-2","XI"],"qa":["1-1","4-2"],"forms":["제12호","제13호","제14호"],"icon":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"2\"/><path d=\"m6 6 4 4m4 4 4 4m0-12-4 4m-4 4-4 4\"/>"}];
+const PG_RESULT_STATE = {label:'',hits:[],filter:'all',limit:6};
 
-  const matchedCodes = new Set();
-  const matchedQaIds = new Set();
-  Object.keys(PG_KEYWORD_MAP).forEach(kw=>{
-    if(q.includes(kw.toLowerCase())){
-      PG_KEYWORD_MAP[kw].forEach(id=>{
-        if(/^\d/.test(id)) matchedQaIds.add(id); else matchedCodes.add(id);
-      });
-    }
-  });
+function pgSearchNorm(s) {return String(s||'').toLowerCase().replace(/[\s·ㆍ・/.,:()\-–—]+/g,'');}
 
-  const chapterHits = PG_CHAPTERS.filter(c=> matchedCodes.has(c.code) || (c.title+' '+c.summary).toLowerCase().includes(q));
-  const formHits = PG_FORMS.filter(f=> (f.name+' '+f.when+' '+f.no).toLowerCase().includes(q));
-  const qaHits = PG_QA.filter(a=> matchedQaIds.has(a.id) || (a.q+' '+a.a).toLowerCase().includes(q));
+function pgRecordMatches(query,text){
+  const value=String(text||'').toLowerCase(), q=String(query||'').trim().toLowerCase();
+  if(!q) return false;
+  const normalized=pgSearchNorm(q);
+  if(!normalized)return false;
+  if(value.includes(q)||pgSearchNorm(value).includes(normalized)) return true;
+  const tokens=q.split(/[\s·ㆍ・/,]+/).map(pgSearchNorm).filter(Boolean);
+  return tokens.length>1&&tokens.every(t=>pgSearchNorm(value).includes(t));
+}
 
-  const total = chapterHits.length + formHits.length + qaHits.length;
-  if(total === 0){
-    el.innerHTML = `<div class="pg-empty">🔍 "${pgEsc(query)}"에 대한 결과를 찾지 못했습니다.<br>
-      <span style="font-weight:400;">찾는 내용이 없나요? 운영지침 원문을 직접 확인하시거나, 센터로 문의해 주시면 색인에 보완하겠습니다.</span></div>`;
+function pgToHit(type,record){
+  if(type==='qa')return {type,title:record.q,text:record.a,page:record.bodyPage,pdfPage:record.pdfPage,ref:'부록 Q&A '+record.id};
+  if(type==='chapter')return {type,title:record.title,text:record.summary,page:record.bodyPage,pdfPage:record.pdfPage,ref:'지침 '+record.code};
+  return {type,title:record.name,text:record.when,page:record.bodyPage,pdfPage:record.pdfPage,ref:'별지 '+record.no,local:!!record.linkToLocal};
+}
+
+function pgHitHTML(hit,scope='pg-search-detail',hidden=false){
+  const kind={qa:'Q&A',chapter:'지침',form:'서식'}[hit.type];
+  return `<details class="pg-hit" name="${scope}"${hidden?' hidden':''}>
+    <summary><span class="pg-hit-kind">${kind}</span><span class="pg-hit-title">${pgEsc(hit.title)}</span><span class="pg-hit-page">본문 ${pgEsc(hit.page)}쪽</span><span class="pg-fold-chevron" aria-hidden="true"></span></summary>
+    <div class="pg-hit-content"><p>${pgEsc(hit.text)}</p><div class="pg-hit-source"><span>근거: ${pgEsc(hit.ref)} · 본문 ${pgEsc(hit.page)}쪽</span>${pgPdfLink(hit.pdfPage,hit.type==='form'?'서식 원문 열기':'지침 원문 열기')}${hit.local?'<button type="button" class="pg-inline-link" onclick="pcrGoSection(\'pilot\',\'pc-sec-form\')">포털 내 연계서식 보기 ›</button>':''}</div></div>
+  </details>`;
+}
+
+function pgMarkTopic(id){
+  document.querySelectorAll('#pg-chips [data-pg-topic]').forEach(btn=>{const active=btn.dataset.pgTopic===id;btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('active',active);});
+}
+
+function pgSetResults(label,hits){
+  PG_RESULT_STATE.label=label;
+  PG_RESULT_STATE.hits=hits;
+  PG_RESULT_STATE.filter='all';
+  PG_RESULT_STATE.limit=6;
+  const clear=document.getElementById('pg-clear-search');
+  if(clear)clear.hidden=!label;
+  pgRenderResults();
+}
+
+function pgRenderResults(){
+  const el=document.getElementById('pg-search-results');
+  if(!el)return;
+  const {label,hits,filter,limit}=PG_RESULT_STATE;
+  if(!label){el.innerHTML='';el.hidden=true;return;}
+  el.hidden=false;
+  if(!hits.length){
+    el.innerHTML=`<div class="pg-empty" role="status">"${pgEsc(label)}"에 대한 색인 결과가 없습니다.<br>다른 업무 키워드로 검색하거나 <a href="${PG_PDF_URL}" target="_blank" rel="noopener">운영지침 원문</a>에서 확인하세요.</div>`;
     return;
   }
-  el.innerHTML = `<div class="pg-result-count">검색 결과 ${total}건</div>`
-    + qaHits.map(pgQaResultHTML).join('')
-    + chapterHits.map(pgChapterResultHTML).join('')
-    + formHits.map(pgFormResultHTML).join('');
+  const menu=[['all','전체'],['qa','Q&A'],['chapter','지침'],['form','서식']];
+  const counts={all:hits.length,qa:hits.filter(x=>x.type==='qa').length,chapter:hits.filter(x=>x.type==='chapter').length,form:hits.filter(x=>x.type==='form').length};
+  const shown=hits.filter(x=>filter==='all'||x.type===filter);
+  el.innerHTML=`<div class="pg-results-top"><h4>검색 결과 <span>${hits.length}건</span></h4><span id="pg-result-visible" role="status">${shown.length}건 중 ${Math.min(shown.length,limit)}건 표시</span></div>
+    <div class="pg-results-filters" role="group" aria-label="검색 결과 종류">${menu.filter(([key])=>counts[key]>0).map(([key,txt])=>`<button type="button" class="pg-result-filter${key===filter?' active':''}" aria-pressed="${key===filter}" onclick="pgResultFilter('${key}')">${txt} ${counts[key]}</button>`).join('')}</div>
+    <div class="pg-search-hit-list">${shown.map((hit,i)=>pgHitHTML(hit,'pg-search-detail',i>=limit)).join('')}</div>
+    <button type="button" class="pg-result-more" id="pg-result-more" onclick="pgShowMore()"${shown.length<=limit?' hidden':''}>검색 결과 더 보기 (${Math.min(6,Math.max(0,shown.length-limit))}건)</button>`;
+}
+
+function pgResultFilter(type){
+  if(!['all','qa','chapter','form'].includes(type))return;
+  PG_RESULT_STATE.filter=type;
+  PG_RESULT_STATE.limit=6;
+  pgRenderResults();
+  document.querySelector('.pg-result-filter.active')?.focus({preventScroll:true});
+}
+
+function pgShowMore(){
+  const more=document.getElementById('pg-result-more');
+  const items=[...document.querySelectorAll('#pg-search-results .pg-hit')];
+  PG_RESULT_STATE.limit+=6;
+  items.forEach((item,i)=>{item.hidden=i>=PG_RESULT_STATE.limit;});
+  const visible=document.getElementById('pg-result-visible');
+  if(visible)visible.textContent=items.length+'건 중 '+Math.min(items.length,PG_RESULT_STATE.limit)+'건 표시';
+  if(more){const remaining=items.length-PG_RESULT_STATE.limit;more.hidden=remaining<=0;more.textContent='검색 결과 더 보기 ('+Math.min(6,Math.max(0,remaining))+'건)';}
+}
+
+function pgApplyTopic(topic,scroll=false){
+  pgMarkTopic(topic.id);
+  const input=document.getElementById('pg-search-input');
+  if(input)input.value=topic.label;
+  const hits=[
+    ...topic.qa.map(id=>PG_QA.find(q=>q.id===id)).filter(Boolean).map(x=>pgToHit('qa',x)),
+    ...topic.chapters.map(code=>PG_CHAPTERS.find(c=>c.code===code)).filter(Boolean).map(x=>pgToHit('chapter',x)),
+    ...topic.forms.map(no=>PG_FORMS.find(f=>f.no===no)).filter(Boolean).map(x=>pgToHit('form',x))
+  ];
+  pgSetResults(topic.label,hits);
+  if(scroll)document.getElementById('pg-search-results')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function pgTopicSearch(id){
+  const topic=PG_TOPICS.find(t=>t.id===id);
+  if(topic)pgApplyTopic(topic,true);
+}
+
+function pgSearch(query){
+  const raw=String(query||'').trim();
+  if(!raw){pgMarkTopic('');pgSetResults('',[]);return;}
+  pgMarkTopic('');
+  const q=raw.toLowerCase();
+  const matchedCodes=new Set(),matchedQaIds=new Set();
+  Object.keys(PG_KEYWORD_MAP).forEach(kw=>{
+    if(q.includes(kw.toLowerCase())||pgSearchNorm(q).includes(pgSearchNorm(kw))){
+      PG_KEYWORD_MAP[kw].forEach(id=>{/^\d/.test(id)?matchedQaIds.add(id):matchedCodes.add(id);});
+    }
+  });
+  const chapterHits=PG_CHAPTERS.filter(c=>matchedCodes.has(c.code)||pgRecordMatches(q,c.title+' '+c.summary+' '+c.code));
+  const formHits=PG_FORMS.filter(f=>pgRecordMatches(q,f.name+' '+f.when+' '+f.no));
+  const qaHits=PG_QA.filter(a=>matchedQaIds.has(a.id)||pgRecordMatches(q,a.q+' '+a.a));
+  const hits=[...qaHits.map(x=>pgToHit('qa',x)),...chapterHits.map(x=>pgToHit('chapter',x)),...formHits.map(x=>pgToHit('form',x))];
+  hits.sort((a,b)=>Number(pgRecordMatches(q,b.title))-Number(pgRecordMatches(q,a.title)));
+  pgSetResults(raw,hits);
+}
+
+function pgClearSearch(){
+  const input=document.getElementById('pg-search-input');
+  if(input){input.value='';input.focus();}
+  pgSearch('');
+}
+
+function pgSubmitSearch(event){
+  event.preventDefault();
+  const input=document.getElementById('pg-search-input');
+  if(input){
+    const active=document.querySelector('#pg-chips [data-pg-topic][aria-pressed="true"]');
+    const topic=active&&PG_TOPICS.find(t=>t.id===active.dataset.pgTopic&&t.label===input.value.trim());
+    if(topic)pgApplyTopic(topic);else pgSearch(input.value);
+    document.getElementById('pg-search-results')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function pgRenderTopics(){
+  const el=document.getElementById('pg-chips');
+  if(!el)return;
+  el.innerHTML=PG_TOPICS.map(t=>`<button type="button" class="pg-topic" data-pg-topic="${t.id}" aria-pressed="false" onclick="pgTopicSearch('${t.id}')"><span class="pg-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg></span><span><strong>${pgEsc(t.label)}</strong><small>${pgEsc(t.desc)}</small></span><span class="pg-topic-arrow" aria-hidden="true">›</span></button>`).join('');
+}
+
+function pgBuildWorkbench(){
+  if(document.getElementById('pg-workbench'))return true;
+  const first=document.getElementById('pg-search-input')?.closest('.chk-card');
+  const chapters=document.getElementById('pg-chapters-grid')?.closest('.chk-card');
+  const forms=document.getElementById('pg-forms-grid')?.closest('.chk-card');
+  const anchor=document.getElementById('pc-sec-guideline');
+  if(!first||!chapters||!forms||!anchor||first===chapters||chapters===forms||first.parentElement!==chapters.parentElement||first.parentElement!==forms.parentElement)return false;
+  const work=document.createElement('section');
+  work.id='pg-workbench';
+  work.className='pg-workbench';
+  work.setAttribute('aria-labelledby','pc-sec-guideline');
+  work.innerHTML=`<div class="pg-workbench-head"><div class="pg-meta-bar">지침 기준 <b id="pg-meta-asof">-</b> · 포털 반영 <b id="pg-meta-reflected">-</b></div><a class="pg-original-link" href="${PG_PDF_URL}" target="_blank" rel="noopener">운영지침 원문 PDF ↗</a></div>
+    <form class="pg-workbench-search" role="search" onsubmit="pgSubmitSearch(event)">
+      <label class="pg-search-sr" for="pg-search-input">운영지침, 업무 또는 서식 검색</label>
+      <svg class="pg-search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="pg-search-input" class="pg-search-input" type="search" placeholder="예: 환자 등록, 방문료 본인부담, 수정요청서" autocomplete="off" maxlength="120" oninput="pgSearch(this.value)">
+      <button type="submit" class="pg-submit">검색</button>
+      <button type="button" class="pg-clear-search" id="pg-clear-search" onclick="pgClearSearch()" hidden aria-label="운영지침 검색 초기화">초기화</button>
+    </form>
+    <div class="pg-workbench-label">자주 찾는 업무</div>
+    <div id="pg-chips" class="pg-topics"></div>
+    <div id="pg-search-results" hidden></div>
+    <div class="pg-folders">
+      <details class="pg-folder" name="pg-folder" id="pg-folder-chapters">
+        <summary><span>운영지침 목차</span><span class="pg-folder-count">13개 장 · ${PG_CHAPTERS.length}개 항목</span><span class="pg-fold-chevron" aria-hidden="true"></span></summary>
+        <div class="pg-folder-body"><div class="pg-filter-row" role="group" aria-label="지침 업무별 분류"><button type="button" class="pg-bundle-chip active" aria-pressed="true" onclick="pgBundleFilter('all',this)">전체</button>${PG_BUNDLES.map(b=>`<button type="button" class="pg-bundle-chip" aria-pressed="false" onclick="pgBundleFilter('${b.id}',this)">${pgEsc(b.label.replace(/^[①②③]\s*/,''))}</button>`).join('')}</div><div class="pg-grid" id="pg-chapters-grid"></div></div>
+      </details>
+      <details class="pg-folder" name="pg-folder" id="pg-folder-forms">
+        <summary><span>별지 서식 자료실</span><span class="pg-folder-count">${PG_FORMS.length}종</span><span class="pg-fold-chevron" aria-hidden="true"></span></summary>
+        <div class="pg-folder-body"><div class="pg-filter-row" role="group" aria-label="서식 용도별 분류"><button type="button" class="pg-form-chip active" aria-pressed="true" onclick="pgFormFilter('all',this)">전체</button>${PG_FORM_GROUPS.map(g=>`<button type="button" class="pg-form-chip" aria-pressed="false" onclick="pgFormFilter('${g.id}',this)">${pgEsc(g.label)}</button>`).join('')}</div><div class="pg-grid" id="pg-forms-grid"></div></div>
+      </details>
+      <details class="pg-folder" name="pg-folder" id="pg-folder-qa">
+        <summary><span>자주 묻는 질문</span><span class="pg-folder-count">${PG_QA.length}건</span><span class="pg-fold-chevron" aria-hidden="true"></span></summary>
+        <div class="pg-folder-body"><div class="pg-qa-list" id="pg-qa-list">${PG_QA.map(q=>pgHitHTML(pgToHit('qa',q),'pg-qa-detail')).join('')}</div></div>
+      </details>
+    </div>`;
+  first.before(work);
+  first.remove();chapters.remove();forms.remove();
+  return true;
 }
 
 function pgInit(){
-  const banner = document.getElementById('pg-meta-asof');
-  if(banner) banner.textContent = PG_META.guidelineAsOf;
-  const banner2 = document.getElementById('pg-meta-reflected');
-  if(banner2) banner2.textContent = PG_META.reflectedAt;
-  pgRenderChips();
-  pgRenderChapters('all');
-  pgRenderForms('all');
+  const enhanced=pgBuildWorkbench();
+  const banner=document.getElementById('pg-meta-asof');
+  if(banner)banner.textContent=PG_META.guidelineAsOf;
+  const banner2=document.getElementById('pg-meta-reflected');
+  if(banner2)banner2.textContent=PG_META.reflectedAt;
+  if(enhanced)pgRenderTopics();else pgRenderChips();
+  pgRenderChapters('all');pgRenderForms('all');
 }
