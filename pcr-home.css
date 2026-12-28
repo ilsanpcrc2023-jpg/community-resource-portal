@@ -192,8 +192,10 @@ header .logo-text .t1,.pcr-heading h1,.pcr-label h2,.pcr-work h2,.pcr-tab-head h
   background-position:right center;
   background-size:auto 100%;
   background-repeat:no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 98%,transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 98%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-composite:intersect;
 }
 @media(max-width:1100px){
   .pcr-heading{
