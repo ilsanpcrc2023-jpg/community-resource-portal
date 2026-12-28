@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://primarycarelink.kr/data/images/og_share_card.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/pcr-home.css">
 </head>
 <body>
 
@@ -38,7 +39,7 @@
   </div>
   <div class="header-right">
     <div class="region-sel-wrap">
-      <button class="h-btn" id="regionSelBtn" onclick="toggleRegionPanel(event)" style="display:inline-flex;align-items:center;gap:5px;">🗺️ 부산 서구 <span style="font-size:9px;">▾</span></button>
+      <button class="h-btn" id="regionSelBtn" onclick="toggleRegionPanel(event)" style="display:inline-flex;align-items:center;gap:5px;"><svg class="pcr-header-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> 부산 서구 <span style="font-size:9px;">▾</span></button>
     </div>
     <a class="h-btn" onclick="openModal('guide')">이용 안내</a>
   </div>
@@ -78,59 +79,40 @@
   </div>
 </div>
 
-<!-- ──────── HERO ──────── -->
-<div class="hero">
-  <div class="hero-photo-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-inner">
-    <div class="hero-top">
-      <div class="hero-left">
-        <div class="hero-badge">🔗 지역 의료·돌봄 자원 통합검색</div>
-        <h1>일차의료 환자를 위한 <span>지역사회 자원 연계</span> 통합 포털</h1>
-        <p class="hero-desc">부산 서구 지역 의료·돌봄 자원 연계 포털을 준비하고 있습니다. 확인되는 지역 기관 정보부터 순차적으로 반영됩니다.</p>
-        <div class="hero-btns">
-          <a class="btn-p" href="https://www.longtermcare.or.kr/npbs/u/b/101/openLtcRcgtAplyPttnChoice.web" target="_blank">🏛️ 장기요양 등급 신청</a>
-          <a class="btn-o" href="https://www.bokjiro.go.kr" target="_blank">🎁 복지로 신청</a>
-          <a class="btn-o" href="https://www.gov.kr/portal/service/serviceInfo/B55092800030" target="_blank">📋 정부24 인정서 발급</a>
+<!-- ──────── 환자 욕구 중심 검색 ──────── -->
+<section class="pcr-home" aria-label="환자 욕구별 자원 검색">
+  <div class="pcr-shell">
+    <div class="pcr-heading">
+      <div><p class="pcr-eyebrow">지역사회 의료·돌봄 자원 연계</p><h1>환자에게 어떤 도움이 필요한가요?</h1><p>환자의 생활 속 어려움에서 시작해 필요한 지역 자원을 찾아보세요.</p></div>
+      <button class="pcr-region" type="button" onclick="toggleRegionPanel(event)"><svg class="pcr-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> 부산 서구 <span>지역 변경 ▾</span></button>
+    </div>
+    <div class="pcr-emergency"><strong><svg class="pcr-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 4 4-2.5 2.7a15 15 0 0 0 6.8 6.8L17 14l4 4-1.8 3c-1 1-4.9-.3-8.8-3.3a31 31 0 0 1-4.1-4.1C3.3 9.7 2 5.8 3 4.8L6 3Z"/></svg> 긴급 상담·연결</strong><div class="pcr-emergency-links"><a href="tel:119">응급 <b>119</b></a><a href="tel:129">복지 <b>129</b></a><a href="tel:109">자살예방 <b>109</b></a><a href="tel:1577-0199">정신건강 <b>1577-0199</b></a><a href="tel:1577-1389">노인보호 <b>1577-1389</b></a></div></div>
+    <div class="pcr-layout">
+      <div class="pcr-search-panel">
+        <form class="pcr-search" id="pcr-search-form" role="search">
+          <label for="pcr-query" class="pcr-sr">환자 욕구, 제도 또는 기관 검색</label><span class="pcr-search-icon" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
+          <input type="search" id="pcr-query" placeholder="예: 도시락, 병원동행, 치매, 방문간호" autocomplete="off" maxlength="100">
+          <button type="submit">자원 검색</button>
+        </form>
+        <div class="pcr-official-control"><span>공식 웹자료 확인 2026.12.28 · 지역별 자료</span><button type="button" onclick="pcrOfficialList()">공식 안내 5건 + 공통 5건 보기</button></div><div class="pcr-label"><h2>환자 욕구별 찾기</h2><span>필요한 분야를 선택하세요</span></div>
+        <div class="pcr-categories"><button class="pcr-category" type="button" data-pcr-cat="meal" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M7 21h10M8 3c-1 1-1 2 0 3s1 2 0 3m4-6c-1 1-1 2 0 3s1 2 0 3m4-6c-1 1-1 2 0 3s1 2 0 3"/></svg></span><span class="pcr-cat-text"><strong>식사·영양</strong><small>도시락, 무료급식, 영양지원</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="medical" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3v1M11 3v1M4 4h2m4 0h2M5 4v5a3 3 0 0 0 6 0V4M8 12v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="9" r="2.5"/></svg></span><span class="pcr-cat-text"><strong>의료·방문진료</strong><small>왕진, 방문간호, 재택의료</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="daily" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l4-4 4 2h4a2 2 0 0 1 0 4h-4m-8-2 2 6h9l6-5a2 2 0 0 0-3-2l-2 2M2 12l1 1"/><path d="M12 8.5 9.4 6a2 2 0 0 1 2.6-3 2 2 0 0 1 2.6 3Z" transform="translate(0 1)"/></svg></span><span class="pcr-cat-text"><strong>가사·일상생활</strong><small>방문요양, 긴급돌봄, 가사지원</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="mobility" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 10h18M7 18v2m10-2v2M6 14h1m10 0h1M12 4v6"/></svg></span><span class="pcr-cat-text"><strong>이동·병원동행</strong><small>이동지원, 병원 동행</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="finance" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 8V6a2 2 0 0 1 2-2l12-2v4m0 7h4m-4 0a2 2 0 1 0 0 4h4v-4"/></svg></span><span class="pcr-cat-text"><strong>의료비·경제지원</strong><small>생계지원, 의료급여, 후원</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="rehab" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12h20M5 8v8m3-10v12m8-12v12m3-10v8"/><circle cx="2" cy="12" r=".8"/><circle cx="22" cy="12" r=".8"/></svg></span><span class="pcr-cat-text"><strong>재활·운동</strong><small>노쇠 예방, 보장구, 운동</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="cognition" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4a3 3 0 0 1 3 3v12a3 3 0 0 1-5 2 4 4 0 0 1-4-5 4 4 0 0 1 1-6 4 4 0 0 1 5-6zm6 0a3 3 0 0 0-3 3v12a3 3 0 0 0 5 2 4 4 0 0 0 4-5 4 4 0 0 0-1-6 4 4 0 0 0-5-6zM7 10c2 0 3 1 3 3m7-3c-2 0-3 1-3 3M7 16l2 1m8-1-2 1"/></svg></span><span class="pcr-cat-text"><strong>치매·인지</strong><small>치매관리, 주야간보호</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="housing" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><span class="pcr-cat-text"><strong>주거·안전</strong><small>낙상예방, 주거 개선, 안전확인</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button><button class="pcr-category" type="button" data-pcr-cat="social" aria-pressed="false"><span class="pcr-cat-ico" aria-hidden="true"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a7 7 0 0 1-7 7H8l-5 3v-5a7 7 0 1 1 17-5Z"/><path d="M7 11h9m-9 3h6"/></svg></span><span class="pcr-cat-text"><strong>정서·사회참여</strong><small>정신건강, 말벗, 사회활동</small></span><span class="pcr-arrow" aria-hidden="true">›</span></button></div>
+        <div class="pcr-results" id="pcr-results" hidden>
+          <div class="pcr-result-head"><h3 id="pcr-result-label" aria-live="polite"></h3><button type="button" id="pcr-clear">검색 초기화 ×</button></div>
+          <p class="pcr-result-note">구체적인 검색어는 정확히 맞는 항목을 우선 표시합니다. 공식 웹 확인 자료와 기존 등록 자료를 구분하며, 신청가능 여부는 연계 전에 확인해 주세요.</p>
+          <div id="pcr-result-list"></div>
+          <button type="button" id="pcr-more" hidden>검색 결과 더 보기</button>
         </div>
       </div>
-    <div class="emg-banner emg-banner-sm" style="margin:14px 0 0;">
-      <div class="emg-icon">🚨</div>
-      <div class="emg-text"><h3>긴급 상황 즉시 연결</h3><p>위기·응급 발생 시 아래 번호로 즉시 연결</p></div>
-      <div class="emg-tels">
-        <a class="emg-tel" href="tel:119">🚑 응급 119</a>
-        <a class="emg-tel" href="tel:129">📞 복지 129</a>
-        <a class="emg-tel" href="tel:109">💚 자살예방 109</a>
-        <a class="emg-tel" href="tel:1577-0199">🧠 정신건강 1577-0199</a>
-        <a class="emg-tel" href="tel:1577-1389">👴 노인보호 1577-1389</a>
-      </div>
+      <aside class="pcr-work">
+        <h2>실무자 바로가기</h2><p class="pcr-work-desc">자주 쓰는 업무 메뉴를 빠르게 열기</p>
+        <div class="pcr-links"><button type="button" onclick="pcrGoTab('pilot')"><span class="pcr-work-ico"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3v1M11 3v1M4 4h2m4 0h2M5 4v5a3 3 0 0 0 6 0V4M8 12v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="9" r="2.5"/></svg></span><span><strong>일차의료 혁신 시범사업</strong><small>운영지침·서식·참여의원</small></span><span class="pcr-arrow">›</span></button><button type="button" onclick="pcrGoTab('homecare')"><span class="pcr-work-ico"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><span><strong>재택의료·방문진료</strong><small>공식 지침·지역 기관</small></span><span class="pcr-arrow">›</span></button><button type="button" onclick="pcrGoTab('integrated')"><span class="pcr-work-ico"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 2 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0) scale(.92)"/></svg></span><span><strong>통합돌봄 연계</strong><small>신청절차·자원 연계</small></span><span class="pcr-arrow">›</span></button><button type="button" onclick="pcrGoTab('assess')"><span class="pcr-work-ico"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11m-4 6h8m-2-5h2"/></svg></span><span><strong>환자 사정 도구</strong><small>기존 평가도구 바로가기</small></span><span class="pcr-arrow">›</span></button><button type="button" onclick="pcrGoTab('visiting-nursing')"><span class="pcr-work-ico"><svg class="pcr-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 6V3h8v3m-4 4v7m-3.5-3.5h7"/></svg></span><span><strong>방문간호 기관</strong><small>기관 목록·연락처</small></span><span class="pcr-arrow">›</span></button></div>
+        <div class="pcr-national"><strong>전국 공통</strong><button type="button" onclick="pcrGoSection('pilot','pc-sec-guideline')">운영지침·서식 ›</button><button type="button" onclick="pcrGoSection('integrated','ic-sec-legal')">통합돌봄 절차 ›</button></div>
+        <div class="pcr-apply"><button type="button" onclick="pcrGoTab('apply')">서비스 신청 안내 <span>›</span></button><div><a href="https://www.longtermcare.or.kr/npbs/u/b/101/openLtcRcgtAplyPttnChoice.web" target="_blank" rel="noopener">장기요양 신청 ↗</a><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로 ↗</a><a href="https://www.gov.kr/portal/service/serviceInfo/B55092800030" target="_blank" rel="noopener">정부24 ↗</a></div></div>
+      </aside>
     </div>
-    </div>
+    <div class="pcr-tab-head"><h2>기존 자원 분류·업무 메뉴</h2><span>아래 메뉴에서 전체 정보 확인</span></div>
   </div>
-</div>
-
-<!-- ──────── 전국 공통 정보 (히어로 하단에 겹치는 카드 행) ──────── -->
-<div class="quick-access">
-  <div class="qa-label-hd">🌐 전국 공통 정보 <span style="font-weight:400;color:var(--gray-400);font-size:11px;">— 지역과 무관한 제도·지침입니다. 우리 지역 기관·명단은 아래 지도에서 지역을 선택해 확인하세요.</span></div>
-  <div class="qa-inner" style="grid-template-columns:repeat(3,1fr);">
-    <a class="qa-card" onclick="switchTab('pilot', document.querySelector('.tab-btn[data-tab=&quot;pilot&quot;]'));document.getElementById('pc-sec-guideline').scrollIntoView({behavior:'smooth'})">
-      <div class="qa-ico">🩺</div>
-      <div class="qa-label">일차의료 혁신시범사업</div>
-      <div class="qa-sub">운영지침 16개 장 · 서식 23종</div>
-    </a>
-    <a class="qa-card" onclick="switchTab('homecare', document.querySelector('.tab-btn[data-tab=&quot;homecare&quot;]'));document.getElementById('tab-homecare').scrollIntoView({behavior:'smooth'})">
-      <div class="qa-ico">🏠</div>
-      <div class="qa-label">재택의료·방문진료</div>
-      <div class="qa-sub">공식 지침·서식·제도 안내</div>
-    </a>
-    <a class="qa-card" onclick="switchTab('integrated', document.querySelector('.tab-btn[data-tab=&quot;integrated&quot;]'));document.getElementById('tab-integrated').scrollIntoView({behavior:'smooth'})">
-      <div class="qa-ico">🔗</div>
-      <div class="qa-label">통합돌봄 신청</div>
-      <div class="qa-sub">전국 공통 법정 절차</div>
-    </a>
-  </div>
-</div>
-
+</section>
 <!-- ──────── 지역 식별 배너 (클릭 시 지역 선택 모달) ──────── -->
 <div class="region-id-band" onclick="toggleRegionPanel(event)">
   <img src="data/images/busan-seogu_symbol.png" class="rid-icon" alt="부산 서구 심벌마크">
@@ -143,14 +125,14 @@
 <!-- ──────── TABS ──────── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
-    <button class="tab-btn active" data-tab="public" onclick="switchTab('public', this)">🏛️ 공공 자원 <span class="tab-count">4영역</span></button>
-    <button class="tab-btn" data-tab="integrated" onclick="switchTab('integrated', this)">🔗 통합 돌봄 <span class="tab-count">확인중</span></button>
-    <button class="tab-btn" data-tab="private" onclick="switchTab('private', this)">🏘️ 민간 자원 <span class="tab-count">확인중</span></button>
-    <button class="tab-btn" data-tab="apply" onclick="switchTab('apply', this)">🖱️ 서비스 신청 <span class="tab-count">6</span></button>
-    <button class="tab-btn" data-tab="pilot" onclick="switchTab('pilot', this)">🩺 일차의료 혁신시범사업 <span class="tab-count">확인중</span></button>
-    <button class="tab-btn" data-tab="homecare" onclick="switchTab('homecare', this)">🏠 재택의료 <span class="tab-count">확인중</span></button>
-    <button class="tab-btn" data-tab="visiting-nursing" onclick="switchTab('visiting-nursing', this)">💉 방문간호 <span class="tab-count">확인중</span></button>
-    <button class="tab-btn" data-tab="assess" onclick="switchTab('assess', this)">📋 사정 도구 <span class="tab-count" id="assess-count-badge">14종</span></button>
+    <button class="tab-btn active" data-tab="public" onclick="switchTab('public', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 9-5 9 5H3ZM4 20h16M6 10v7m4-7v7m4-7v7m4-7v7M3 18h18"/></svg> 공공 자원 <span class="tab-count">4영역</span></button>
+    <button class="tab-btn" data-tab="integrated" onclick="switchTab('integrated', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 2 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0) scale(.92)"/></svg> 통합 돌봄 <span class="tab-count">확인중</span></button>
+    <button class="tab-btn" data-tab="private" onclick="switchTab('private', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="12" height="15" rx="1"/><path d="M16 10h4v11H4m4-11h1m3 0h1m-5 4h1m3 0h1m-5 4h4"/></svg> 민간 자원 <span class="tab-count">확인중</span></button>
+    <button class="tab-btn" data-tab="apply" onclick="switchTab('apply', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h4m-4 5 2 2 5-5"/></svg> 서비스 신청 <span class="tab-count">6</span></button>
+    <button class="tab-btn" data-tab="pilot" onclick="switchTab('pilot', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3v1M11 3v1M4 4h2m4 0h2M5 4v5a3 3 0 0 0 6 0V4M8 12v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="9" r="2.5"/></svg> 일차의료 혁신시범사업 <span class="tab-count">12</span></button>
+    <button class="tab-btn" data-tab="homecare" onclick="switchTab('homecare', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg> 재택의료 <span class="tab-count">확인중</span></button>
+    <button class="tab-btn" data-tab="visiting-nursing" onclick="switchTab('visiting-nursing', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 6V3h8v3m-4 4v7m-3.5-3.5h7"/></svg> 방문간호 <span class="tab-count">확인중</span></button>
+    <button class="tab-btn" data-tab="assess" onclick="switchTab('assess', this)"><svg class="pcr-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11m-4 6h8m-2-5h2"/></svg> 사정 도구 <span class="tab-count" id="assess-count-badge">14종</span></button>
   </div>
 </div>
 
@@ -517,7 +499,7 @@
 <!-- ════════════════════════════
      탭 2: 통합 돌봄
 ════════════════════════════ -->
-<div class="tab-panel" id="tab-integrated">
+<div class="tab-panel" id="tab-integrated"><div class="pcr-source-section"><h3>공식 지역 자원 확인 · 부산 서구</h3><p>2026.12.28 공식 웹자료 대조 결과. 개별 제공기관·지원자격·비용·신청가능 여부는 전화 등으로 재확인해 주세요. 기존 탭 정보는 별도 표시하며, 아래 공식안내를 우선 참고하세요.</p><button onclick="pcrOfficialList()">환자 욕구 검색의 공식 자료 보기</button></div>
 <div class="chk-card" style="margin:18px 0;">
     <div class="chk-hd" style="background:linear-gradient(135deg,var(--teal),#2a7f7f);"><h3>🤝 통합 돌봄</h3><p>부산 서구 — 2026-12-15 각 기관 공식 자료 기준</p></div>
     <div class="chk-body">
@@ -1062,6 +1044,7 @@
   </div>
 </div>
 
+<script>const PCR_OFFICIAL=[{"title":"부산 서구 퇴원환자 안심돌봄·통합돌봄 신청","cats":["medical","daily","housing"],"desc":"퇴원환자 돌봄과 가사·주거환경개선 연계","target":"복합적인 지원을 필요로 하는 노인·장애인 등","apply":"주소지 동주민센터, 건강보험공단 부산서부지사","sources":[{"name":"부산 서구청 의료·요양 통합돌봄 시행 안내(2026.03.27)","url":"https://www.bsseogu.go.kr/welfare/board/view.bsseogu?boardId=BBS_0000072&contentsSid=1072&dataSid=271392&menuCd=DOM_000000901001000000&paging=ok&startPage=1"},{"name":"보건복지부 통합돌봄 이용안내","url":"https://www.mohw.go.kr/menu.es?mid=a60200000000"}],"tel":[],"keywords":"퇴원 안심돌봄 가사","scope":"지역","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"부산 서구 병원안심동행","cats":["mobility"],"desc":"동행 필요 환자의 병원 이용 지원 사업","target":"서비스 요건·이용 가능 여부 담당 창구 확인","apply":"주소지 동주민센터 또는 통합돌봄 창구","sources":[{"name":"부산 서구청 의료·요양 통합돌봄 시행 안내(2026.03.27)","url":"https://www.bsseogu.go.kr/welfare/board/view.bsseogu?boardId=BBS_0000072&contentsSid=1072&dataSid=271392&menuCd=DOM_000000901001000000&paging=ok&startPage=1"}],"tel":[],"keywords":"이동 병원 외래 동행","scope":"지역","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"부산 서구 식사지원","cats":["meal"],"desc":"통합돌봄 식사지원 사업 안내","target":"개인별 조사와 서비스 결정","apply":"주소지 동주민센터 또는 통합돌봄 창구","sources":[{"name":"부산 서구청 의료·요양 통합돌봄 시행 안내(2026.03.27)","url":"https://www.bsseogu.go.kr/welfare/board/view.bsseogu?boardId=BBS_0000072&contentsSid=1072&dataSid=271392&menuCd=DOM_000000901001000000&paging=ok&startPage=1"}],"tel":[],"keywords":"도시락 식사 영양","scope":"지역","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"부산 서구 복지자원 맵","cats":["meal","finance","daily","housing","social"],"desc":"구청 공식 복지자원 탐색 경로","target":"개별 서비스 대상과 이용 가능 여부 확인","apply":"서구청 복지포털에서 자원 탐색","sources":[{"name":"부산 서구청 복지자원 맵","url":"https://www.bsseogu.go.kr/welfare/index.bsseogu?menuCd=DOM_000000901005003000"}],"tel":[],"keywords":"복지관 자원봉사 푸드뱅크 복지 자원 지도","scope":"지역","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"부산 서구 치매안심센터","cats":["cognition"],"desc":"치매검진·인지향상교육·가족상담 연계","target":"관할 주민 및 가족","apply":"서구 구덕로 127 서구가족복지센터 4층","sources":[{"name":"서구보건소 치매안심센터","url":"https://www.bsseogu.go.kr/health/index.bsseogu?menuCd=DOM_000000404009001000"},{"name":"공공데이터포털 국립중앙의료원 치매안심센터 목록(2026.10.27)","url":"https://www.data.go.kr/data/15138421/fileData.do?recommendDataYn=Y"}],"tel":[],"keywords":"","scope":"지역","note":"센터 개별 연락처는 공식 안내와 기존 포털 정보를 대조·재확인 후 이용.","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"재난적의료비 지원","cats":["finance"],"desc":"과도한 의료비 부담 가구에 의료비 일부 지원","target":"소득·재산·의료비 등 공단 기준 심사 대상","apply":"환자 또는 대리인이 국민건강보험공단 지사에 신청","sources":[{"name":"국민건강보험공단 재난적의료비 안내","url":"https://www.nhis.or.kr/static/html/wbma/c/wbmac0222.html"},{"name":"국민건강보험공단 재난적의료비 제도 소개","url":"https://www.nhis.or.kr/static/html/wbda/h/wbdah0101.html"}],"tel":[],"keywords":"병원비 입원비 수술비 비급여 의료비 병원 치료비 경제 부담","scope":"전국 공통","note":"지원 제외·중복 지원 기준이 있으므로 개인별 공단 상담 필요.","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"국민건강보험공단 장기요양기관 찾기","cats":["medical","daily","rehab","cognition"],"desc":"지역과 급여종류(방문간호·방문요양·복지용구·주야간보호)를 선택하여 검색","target":"장기요양기관 정보 탐색","apply":"공식 검색에서 거주 지역과 필요한 급여 선택 후 기관에 운영·인력·수용 가능 여부 확인","sources":[{"name":"국민건강보험공단 노인장기요양보험 누리집","url":"https://www.longtermcare.or.kr"}],"tel":[],"keywords":"방문간호 방문요양 방문목욕 보장구 복지용구 주야간보호 재가센터 장기요양 휠체어 보행기 목발 지팡이","scope":"전국 공통","note":"공식 포털에서 장기요양기관 찾기 메뉴를 선택하세요. 세부 조회 화면의 자동접근 제한으로 현재 링크 기능은 직접 확인 필요. 특정 기관의 현재 제공을 보장하지 않습니다.","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"전국푸드뱅크·푸드마켓 사업장 찾기","cats":["meal"],"desc":"기부 식품·생활용품 연계기관을 지역별로 확인","target":"이용 대상 및 절차는 지역 사업장·지자체 확인","apply":"관할 행정복지센터 또는 사업장과 상담","sources":[{"name":"전국푸드뱅크 사업장 검색","url":"https://www.foodbank1377.org/introduce/foodbankMap.do"}],"tel":[],"keywords":"식사지원 식품 후원 식료품 기부 푸드마켓 결식","scope":"전국 공통","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"치매안심센터 공식 기관 목록","cats":["cognition"],"desc":"관할 치매안심센터 주소·연락처의 공공데이터 조회","target":"치매 선별검사·등록관리 등 상담 희망자","apply":"관할 보건소 또는 치매안심센터","sources":[{"name":"공공데이터포털 국립중앙의료원 치매안심센터 목록(2026.10.27)","url":"https://www.data.go.kr/data/15138421/fileData.do?recommendDataYn=Y"},{"name":"행정기관 전국 치매센터 표준데이터","url":"https://www.data.go.kr/data/15021138/standard.do"}],"tel":[],"keywords":"기억력 인지검사 치매검사 치매안심센터","scope":"전국 공통","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"},{"title":"의료·요양 통합지원 신청 절차","cats":["medical","daily","housing"],"desc":"퇴원 후 또는 복합 돌봄 필요 시 지역 통합지원 신청","target":"노인·장애인 등 복합적 지원 필요자; 개인별 판정","apply":"주소지 읍면동 행정복지센터 또는 공단 지사","sources":[{"name":"보건복지부 통합돌봄 이용안내","url":"https://www.mohw.go.kr/menu.es?mid=a60200000000"},{"name":"정부24 통합지원 신청","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13520000099"}],"tel":[],"keywords":"퇴원 통합돌봄 돌봄신청 통합지원 퇴원환자","scope":"전국 공통","note":"","verifiedAt":"2026-12-28","verifiedBy":"공식 공개자료 웹 확인 (현장·전화 확인 전)"}];</script>
 <script src="/shared.js"></script>
 <script>
 const REGION_NAME = '서구';
@@ -1213,5 +1196,6 @@ vnRender();
 pgInit();
 
 </script>
+<script src="/pcr-home.js"></script>
 </body>
 </html>
