@@ -1287,3 +1287,64 @@ footer strong{color:rgba(255,255,255,.85);}
 .pg-workbench button:focus-visible,.pg-workbench a:focus-visible,.pg-workbench summary:focus-visible{outline:2px solid #38778e;outline-offset:2px;}
 @media(max-width:800px){.pg-workbench{padding:14px;}.pg-topic{padding:10px 9px;gap:8px;}.pg-topic-icon{width:32px;height:32px;flex-basis:32px;}.pg-topic strong{font-size:13px;}}
 @media(max-width:600px){.pg-workbench{padding:12px;margin:10px 0 16px;}.pg-workbench-head{margin-bottom:10px;}.pg-original-link{padding:7px 9px;}.pg-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.pg-topic{min-height:65px;gap:7px;padding:9px 7px;}.pg-topic strong{font-size:12px;}.pg-topic small{font-size:10.5px;}.pg-topic-icon{width:29px;height:29px;flex-basis:29px;}.pg-topic-icon svg{width:19px;height:19px;}.pg-topic-arrow{display:none;}.pg-workbench-search{gap:6px;padding-left:8px;}.pg-workbench-search .pg-search-input{font-size:13px;}.pg-submit{padding:10px 11px;}.pg-clear-search{padding:10px 7px;font-size:11px;}.pg-search-glyph{width:16px;height:16px;}.pg-folder>summary{padding:12px 10px;font-size:13px;gap:7px;}.pg-folder-count{font-size:10.5px;}.pg-folder-body{padding:10px;}.pg-hit>summary{gap:6px;padding:10px 8px;}.pg-hit-title{font-size:12px;}.pg-hit-page{display:none;}.pg-hit-content{padding:10px;}.pg-hit-content p{font-size:12.5px;}.pg-result-filter{padding:6px 8px;}.pg-row-code{font-size:10px;}}
+
+/* ── 시범사업 거점·참여의원 개요 (8개 지역 공통) ── */
+.pc-overview{background:#fff;border:1px solid #dbe5ea;border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:0 3px 12px rgba(31,65,85,.04);}
+.pc-overview *{box-sizing:border-box;}
+.pc-overview [hidden]{display:none!important;}
+.pc-overview-head{display:flex;align-items:center;gap:12px;margin-bottom:13px;}
+.pc-overview-icon{height:42px;width:42px;flex:0 0 42px;display:grid;place-items:center;background:#e5eff0;color:#44797a;border-radius:10px;}
+.pc-overview-icon svg{width:25px;height:25px;}
+.pc-overview-heading{min-width:0;}
+.pc-overview-heading p{font-size:12px;line-height:1.35;color:#637783;font-weight:600;margin:0 0 3px;}
+.pc-overview-heading h2{font-size:21px;line-height:1.33;color:#2f6690;font-weight:800;letter-spacing:-.035em;margin:0;word-break:keep-all;}
+.pc-overview-info{background:#f0f6f8;border:1px solid #dce8ed;border-radius:10px;padding:13px 16px;}
+.pc-overview-info-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;}
+.pc-overview-info-grid>div{min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:4px;}
+.pc-overview-info-grid>div+div{border-left:1px solid #d5e3e8;padding-left:16px;}
+.pc-overview-info-label{color:#627783;font-weight:600;font-size:12px;line-height:1.4;}
+.pc-overview-info-grid strong{font-size:18px;line-height:1.45;font-weight:800;color:#2f6690;overflow-wrap:anywhere;}
+.pc-overview-quantity strong{font-size:21px;color:#44797a;}
+.pc-overview-quantity small{font-size:11px;line-height:1.4;color:#59717d;font-weight:600;}
+.pc-overview-contact{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;border-top:1px solid #dbe7eb;margin-top:10px;padding-top:10px;color:#465f6c;font-size:12.5px;}
+.pc-overview-contact svg{width:16px;height:16px;flex:0 0 16px;color:#44797a;}
+.pc-overview-address{display:flex;align-items:flex-start;gap:5px;min-width:0;line-height:1.5;}
+.pc-overview-address>span{overflow-wrap:anywhere;}
+.pc-overview-tel{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#315f75;font-weight:700;white-space:nowrap;}
+.pc-overview-homepage,.pc-overview-national{color:#2f6690;text-decoration:none;font-size:12px;font-weight:700;}
+.pc-overview-tel:hover,.pc-overview-homepage:hover,.pc-overview-national:hover{text-decoration:underline;}
+.pc-overview-homepage{margin-left:auto;white-space:nowrap;}
+.pc-overview-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+.pc-overview-action{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:51px;border:1px solid #dce6e9;border-radius:9px;background:white;padding:9px 11px;color:#294e63;font:inherit;cursor:pointer;transition:background .15s,border-color .15s;}
+.pc-overview-action:hover{background:#edf5f5;border-color:#78a1a8;}
+.pc-overview-action-icon{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#e8f1f2;color:#44797a;}
+.pc-overview-action-icon svg{width:20px;height:20px;}
+.pc-overview-action strong{font-size:13px;font-weight:700;line-height:1.4;word-break:keep-all;}
+.pc-overview-action-arrow{color:#78949d;margin-left:auto;font-size:18px;flex-shrink:0;}
+.pc-overview-meta{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;color:#647784;font-size:11.5px;line-height:1.5;margin-top:12px;}
+.pc-overview-meta strong{color:#43717d;font-weight:700;}
+.pc-overview-national{margin-left:auto;}
+.pc-overview-note{font-size:11.5px;color:#687b87;line-height:1.5;margin:4px 0 0;}
+.pc-app-guide{border:1px solid #dce6ea;border-radius:10px;margin-top:12px;background:white;overflow:hidden;}
+.pc-app-guide>summary{display:flex;align-items:center;gap:10px;padding:11px 12px;min-height:52px;list-style:none;cursor:pointer;}
+.pc-app-guide>summary::-webkit-details-marker{display:none;}
+.pc-app-guide[open]>summary,.pc-app-guide>summary:hover{background:#f0f6f7;}
+.pc-app-heading{min-width:0;flex:1;}
+.pc-app-heading strong{display:block;font-size:13px;font-weight:750;color:#294e63;line-height:1.45;}
+.pc-app-heading small{display:block;color:#687c88;font-size:11.5px;line-height:1.4;margin-top:2px;}
+.pc-app-chevron{display:inline-block;width:9px;height:9px;border-right:1.7px solid #527d89;border-bottom:1.7px solid #527d89;transform:rotate(45deg);margin:0 5px 4px 3px;flex-shrink:0;}
+.pc-app-guide[open] .pc-app-chevron{transform:rotate(225deg);margin-top:6px;}
+.pc-app-content{border-top:1px solid #e0e9ed;display:flex;align-items:center;gap:15px;padding:12px;background:#f7fafb;}
+.pc-app-qrcode{width:110px;height:auto;object-fit:contain;border:1px solid #dce6ea;border-radius:8px;padding:3px;background:white;flex:0 0 auto;}
+.pc-app-text{flex:1;min-width:0;}
+.pc-app-text p{font-size:12.5px;line-height:1.6;color:#4e6472;margin:0 0 8px;}
+.pc-app-links{display:flex;flex-wrap:wrap;gap:6px;}
+.pc-app-links a{padding:7px 10px;background:#fff;border:1px solid #d3e2e6;border-radius:7px;text-decoration:none;color:#315f75;font-size:12px;font-weight:700;}
+.pc-app-links a:hover{background:#eaf2f4;}
+.pc-overview button:focus-visible,.pc-overview summary:focus-visible,.pc-overview a:focus-visible,.pg-download-link:focus-visible{outline:2px solid #38778e;outline-offset:2px;}
+#pc-sec-org,#pc-sec-biz,#pc-sec-guideline,#pc-sec-form{scroll-margin-top:120px;}
+.pg-doc-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.pg-download-link{display:inline-flex;align-items:center;border:1px solid #d6e4e8;border-radius:8px;padding:8px 10px;text-decoration:none;color:#44797a;background:white;font-size:12px;font-weight:700;line-height:1.4;}
+.pg-download-link:hover{background:#edf5f5;border-color:#8aadb7;}
+@media(max-width:740px){.pc-overview{padding:14px;}.pc-overview-heading h2{font-size:18px;}.pc-overview-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.pc-overview-action{min-height:47px;padding:8px 9px;gap:8px;}.pc-overview-info{padding:11px 12px;}.pc-overview-info-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:9px;}.pc-overview-info-grid>div+div{padding-left:10px;}.pc-overview-info-grid strong{font-size:16px;}.pc-overview-quantity strong{font-size:19px;}.pc-overview-homepage,.pc-overview-national{margin-left:0;}.pc-overview-contact{gap:7px 12px;}.pc-overview-meta{gap:5px 10px;}.pc-app-content{align-items:flex-start;gap:10px;}.pc-app-qrcode{width:88px;}.pc-app-heading small{font-size:11px;}.pc-overview-note{font-size:11px;}}
+@media(max-width:360px){.pc-overview{padding:11px;}.pc-overview-heading h2{font-size:16px;}.pc-overview-icon{width:36px;height:36px;flex-basis:36px;}.pc-overview-info-grid strong{font-size:14px;}.pc-overview-quantity strong{font-size:18px;}.pc-overview-action strong{font-size:12px;}.pc-overview-action-icon{width:29px;height:29px;flex-basis:29px;}.pc-overview-action-arrow{display:none;}.pc-app-content{flex-direction:column;}.pc-app-qrcode{width:100px;align-self:center;}}

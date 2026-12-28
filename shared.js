@@ -2107,18 +2107,98 @@ function pcShowBizInfo(){
   if(band) band.scrollIntoView({behavior:'smooth'});
 }
 
+/* ── 시범사업 거점·참여의원 안내 배너 (전국 공통) ── */
+const PC_OVERVIEW_ICONS = {"title":"<path d=\"M5 3v1M11 3v1M4 4h2m4 0h2M5 4v5a3 3 0 0 0 6 0V4M8 12v2a5 5 0 0 0 10 0v-2\"/><circle cx=\"18\" cy=\"9\" r=\"2.5\"/>","building":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-5h4v5M3 21h18\"/>","plan":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h4\"/>","book":"<path d=\"M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 0 3-1 6-1 9 0V5c-3-1-6-1-9 1Z M12 6v14\"/>","files":"<path d=\"M7 3h7l5 5v13H5V3h2m7 0v5h5M9 13h6m-6 4h6\"/>","phone":"<path d=\"m6 3 4 4-2.5 2.7a15 15 0 0 0 6.8 6.8L17 14l4 4-1.8 3c-1 1-4.9-.3-8.8-3.3a21 21 0 0 1-7-7C2 7 1.9 4.5 3 3.8L6 3Z\"/>","pin":"<path d=\"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>","mobile":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 18h4\"/>"};
+function pcOverviewEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function pcOverviewIcon(key){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(PC_OVERVIEW_ICONS[key]||'')+'</svg>';}
+
+function pcOverviewGo(id){
+  if(id==='pc-sec-biz'){pcShowBizInfo();return;}
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function pcBuildPilotOverview(){
+  if(document.getElementById('pc-overview'))return true;
+  const banner=document.querySelector('#tab-pilot > .hc-banner');
+  if(!banner)return false;
+  const quick=banner.nextElementSibling;
+  if(!quick||quick.querySelectorAll('button.hc-fbtn').length!==4||!quick.querySelector('[onclick*="pc-sec-org"]')||!quick.querySelector('[onclick*="pc-sec-form"]'))return false;
+  const region=(document.getElementById('regionSelBtn')?.textContent||'').replace(/[▾▼]/g,'').trim();
+  const items=[...banner.querySelectorAll('.hc-bm-item')];
+  const hub=items.find(el=>el.textContent.includes('거점'))?.querySelector('b')?.textContent.trim()||'확인 필요';
+  const source=items.find(el=>el.textContent.includes('출처'))?.querySelector('b')?.textContent.trim()||'출처 확인 필요';
+  const contact=items.find(el=>el.querySelector('a[href^="tel:"]'));
+  const tel=contact?.querySelector('a[href^="tel:"]');
+  const homepage=contact?.querySelector('a:not([href^="tel:"])');
+  const address=contact?.textContent.split('· ☎')[0]?.replace(/^\s*📍\s*/,'').trim()||'';
+  const national=banner.querySelector('a[href*="hira.or.kr/ra/spclMgtAdmInfm"]');
+  const qr=banner.querySelector('img[src*="myhealth_record_app_qr.png"]');
+  const appBody=qr?.nextElementSibling;
+  const appText=appBody?.children[1]?.textContent.trim();
+  const appLinks=appBody?[...appBody.querySelectorAll('a[href]')]:[];
+  if(!national||!qr||!appText||appLinks.length!==3)return false;
+  const overview=document.createElement('section');
+  overview.id='pc-overview';
+  overview.className='pc-overview';
+  overview.setAttribute('aria-labelledby','pc-overview-title');
+  const nav=[['building','참여의원 목록','pc-sec-org'],['plan','사업안내','pc-sec-biz'],['book','운영지침','pc-sec-guideline'],['files','연계서식','pc-sec-form']];
+  const contactHtml=contact?`<div class="pc-overview-contact">${address?`<span class="pc-overview-address">${pcOverviewIcon('pin')}<span>${pcOverviewEsc(address)}</span></span>`:''}${tel?`<a href="${pcOverviewEsc(tel.getAttribute('href'))}" class="pc-overview-tel">${pcOverviewIcon('phone')}${pcOverviewEsc(tel.textContent.trim())}</a>`:''}${homepage?`<a class="pc-overview-homepage" href="${pcOverviewEsc(homepage.getAttribute('href'))}" target="_blank" rel="noopener">홈페이지 ↗</a>`:''}</div>`:'';
+  const appLabel=['건강정보 고속도로','안드로이드','아이폰'];
+  overview.innerHTML=`<div class="pc-overview-head"><span class="pc-overview-icon">${pcOverviewIcon('title')}</span><div class="pc-overview-heading"><p>${pcOverviewEsc(region)}</p><h2 id="pc-overview-title">일차의료 혁신 시범사업</h2></div></div>
+    <div class="pc-overview-info"><div class="pc-overview-info-grid"><div><span class="pc-overview-info-label">거점지원기관</span><strong id="pc-pilot-hub">${pcOverviewEsc(hub)}</strong></div><div class="pc-overview-quantity"><span class="pc-overview-info-label" id="pc-count-label">참여의원</span><strong id="pc-pilot-count" aria-live="polite">확인 중</strong><small id="pc-model-breakdown" hidden></small></div></div>${contactHtml}</div>
+    <nav class="pc-overview-nav" aria-label="시범사업 빠른 이동">${nav.map(([icon,label,id])=>`<button type="button" class="pc-overview-action" data-pc-target="${id}" onclick="pcOverviewGo('${id}')"><span class="pc-overview-action-icon">${pcOverviewIcon(icon)}</span><strong>${label}</strong><span class="pc-overview-action-arrow" aria-hidden="true">›</span></button>`).join('')}</nav>
+    <div class="pc-overview-meta"><span>기준일 <strong id="pc-asof">-</strong></span><span id="pc-pilot-source">${pcOverviewEsc(source)}</span><a class="pc-overview-national" href="${pcOverviewEsc(national.getAttribute('href'))}" target="_blank" rel="noopener">전국 참여기관 검색 (심평원) ↗</a></div>
+    <p class="pc-overview-note" id="pc-pilot-note">기관별 세부 정보는 참여의원 목록에서 확인하세요.</p>
+    <details class="pc-app-guide" id="pc-app-guide"><summary><span class="pc-overview-action-icon">${pcOverviewIcon('mobile')}</span><span class="pc-app-heading"><strong>나의건강기록 앱 설치 안내</strong><small>참여 환자 필수 설치·가입·동의 (설치 불가 단말기 제외)</small></span><span class="pc-app-chevron" aria-hidden="true"></span></summary><div class="pc-app-content"><img src="${pcOverviewEsc(qr.getAttribute('src'))}" alt="나의건강기록 앱 설치 QR코드" class="pc-app-qrcode"><div class="pc-app-text"><p>${pcOverviewEsc(appText)}</p><div class="pc-app-links">${appLinks.map((a,i)=>`<a href="${pcOverviewEsc(a.getAttribute('href'))}" target="_blank" rel="noopener">${appLabel[i]} ↗</a>`).join('')}</div></div></div></details>`;
+  banner.before(overview);
+  banner.remove();quick.remove();
+  return true;
+}
+
+function pcUpdatePilotOverview(data){
+  const overview=document.getElementById('pc-overview');
+  if(!overview)return;
+  const hub=overview.querySelector('#pc-pilot-hub');
+  if(hub)hub.textContent=data.hub||'확인 필요';
+  const clinics=Array.isArray(data.clinics)?data.clinics:null;
+  const count=overview.querySelector('#pc-pilot-count');
+  const label=overview.querySelector('#pc-count-label');
+  const breakdown=overview.querySelector('#pc-model-breakdown');
+  if(clinics){
+    const collab=clinics.filter(c=>c.model==='협력').length,solo=clinics.filter(c=>c.model==='단독').length;
+    if(count)count.textContent=clinics.length+'개소';
+    if(label)label.textContent=clinics.length>0&&collab===clinics.length?'협력의원':'참여의원';
+    if(breakdown){breakdown.hidden=!(solo>0||collab+solo!==clinics.length);breakdown.textContent=[collab?'협력 '+collab:'',solo?'단독 '+solo:'',collab+solo<clinics.length?'모형 확인 필요 '+(clinics.length-collab-solo):''].filter(Boolean).join(' · ');}
+  } else if(count)count.textContent='확인 필요';
+  const source=overview.querySelector('#pc-pilot-source');
+  if(source&&data.source){
+    const full=String(data.source);
+    const official=full.match(/보건복지부 공고 제[\d-]+호/);
+    source.textContent=official?official[0]:full.includes('일차의료개발센터 제공')?'일차의료개발센터 제공 명단':full;
+    source.title=full;
+  }
+  const note=overview.querySelector('#pc-pilot-note');
+  if(note)note.textContent='기관별 주소·연락처·진료과 등 미확인 항목은 목록에 ‘확인 필요’로 표시합니다.';
+}
+
 function pcRender(){
   const container = document.getElementById('pc-render');
   if(!container) return;
+  pcBuildPilotOverview();
   fetch('data/pilot_clinics.json')
     .then(r=>{ if(!r.ok) throw new Error('fetch failed'); return r.json(); })
     .then(data=>{
       PC_DATA = data;
       document.getElementById('pc-asof').textContent = data.asOf || '-';
+      pcUpdatePilotOverview(data);
       pcRenderList();
     })
     .catch(err=>{
       container.innerHTML = '<div class="hc-empty">⚠ 의원 명단을 불러오지 못했습니다. data/pilot_clinics.json 파일을 확인해 주세요.</div>';
+      const count = document.getElementById('pc-pilot-count');
+      if(count) count.textContent = '확인 필요';
       console.error('pilot clinics load error', err);
     });
 }
@@ -2607,7 +2687,7 @@ function pgBuildWorkbench(){
   work.id='pg-workbench';
   work.className='pg-workbench';
   work.setAttribute('aria-labelledby','pc-sec-guideline');
-  work.innerHTML=`<div class="pg-workbench-head"><div class="pg-meta-bar">지침 기준 <b id="pg-meta-asof">-</b> · 포털 반영 <b id="pg-meta-reflected">-</b></div><a class="pg-original-link" href="${PG_PDF_URL}" target="_blank" rel="noopener">운영지침 원문 PDF ↗</a></div>
+  work.innerHTML=`<div class="pg-workbench-head"><div class="pg-meta-bar">지침 기준 <b id="pg-meta-asof">-</b> · 포털 반영 <b id="pg-meta-reflected">-</b></div><div class="pg-doc-actions"><a class="pg-original-link" href="${PG_PDF_URL}" target="_blank" rel="noopener">운영지침 원문 PDF ↗</a><a class="pg-download-link" href="${PG_PDF_URL}" download>PDF 다운로드</a></div></div>
     <form class="pg-workbench-search" role="search" onsubmit="pgSubmitSearch(event)">
       <label class="pg-search-sr" for="pg-search-input">운영지침, 업무 또는 서식 검색</label>
       <svg class="pg-search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
