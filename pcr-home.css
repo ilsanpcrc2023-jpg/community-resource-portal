@@ -227,3 +227,79 @@ header .logo-text .t1,.pcr-heading h1,.pcr-label h2,.pcr-work h2,.pcr-tab-head h
   .pcr-heading>.pcr-region{gap:5px;padding:7px 8px}
 }
 @media print{.pcr-heading::after{display:none!important}}
+
+/* 환자 중심 네트워크 — 전체 배경형 (상단만 확대).
+   기존 WebP와 검색·기관정보는 그대로 유지한다. */
+.pcr-home{
+  background:linear-gradient(180deg,#dfedf8 0,#dfedf8 220px,#eaf2f7 280px,var(--gray-100) 350px);
+}
+.pcr-heading{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:12px;
+  box-sizing:border-box;
+  min-height:225px;
+  padding:20px 0 18px;
+}
+.pcr-heading>div{position:relative;z-index:1;max-width:59%}
+.pcr-heading>.pcr-region{
+  position:relative;z-index:1;
+  align-self:flex-start;
+  margin:0;
+}
+.pcr-heading::after{
+  position:absolute;
+  z-index:-1;
+  top:0;right:0;bottom:0;
+  width:77%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:auto;
+  background-position:right center;
+  background-size:auto 100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-composite:intersect;
+}
+@media(max-width:1000px){
+  .pcr-heading{min-height:208px;gap:10px;padding:16px 0}
+  .pcr-heading>div{max-width:57%}
+  .pcr-heading::after{width:76%}
+}
+@media(max-width:760px){
+  .pcr-home{background:linear-gradient(180deg,#dfedf8 0,#dfedf8 155px,#eaf2f7 240px,var(--gray-100) 310px)}
+  .pcr-heading{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"copy copy" "region artwork";
+    align-items:center;
+    justify-content:initial;
+    gap:8px 9px;
+    min-height:0;
+    padding:6px 0 10px;
+  }
+  .pcr-heading>div{max-width:100%}
+  .pcr-heading>.pcr-region{align-self:center;justify-self:start}
+  .pcr-heading::after{
+    position:relative;
+    z-index:0;
+    grid-area:artwork;
+    top:auto;right:auto;bottom:auto;
+    width:100%;height:auto;
+    aspect-ratio:1.74;
+    max-height:128px;
+    max-width:245px;
+    justify-self:end;
+    background-size:auto 100%;
+  }
+}
+@media(max-width:360px){
+  .pcr-heading>.pcr-region{gap:5px;padding:7px 8px}
+}
+@media print{.pcr-heading::after{display:none!important}}
