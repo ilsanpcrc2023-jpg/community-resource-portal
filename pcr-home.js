@@ -154,6 +154,7 @@ document.getElementById('pcr-more').addEventListener('click',()=>{pcrShown+=12;p
   function openFinder(){
     switchTab('care-finder',tab);
     panel.querySelector('h2').focus({preventScroll:true});
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
   }
   tab.addEventListener('click',openFinder);tabs.prepend(tab);
   const entry=el('button','cf-entry');entry.type='button';
@@ -220,7 +221,7 @@ document.getElementById('pcr-more').addEventListener('click',()=>{pcrShown+=12;p
   function card(item,context){
     const {r,direct,other}=item, c=el('article','cf-card');
     c.append(el('span','cf-status',r.scope==='지역'?'지역 공식 웹자료':'전국 공통 공식 웹자료'),el('h4','',r.title),el('p','cf-description',r.desc));
-    const why=direct.length?'선택한 '+direct.map(k=>names[k]).join('·')+'와 관련':other.map(k=>names[k]+' ('+[...context.reason.get(k)].join(', ')+')').join(' · ')+' 관련 참고';
+    const why=direct.length?'선택한 도움 분야 — '+direct.map(k=>names[k]).join(' · '):other.map(k=>names[k]+' ('+[...context.reason.get(k)].join(', ')+')').join(' · ')+' 관련 참고';
     c.append(el('p','cf-reason','추천 이유: '+why));
     const dl=el('dl','cf-details');
     addRow(dl,'대상·조건',r.target);addRow(dl,'신청·상담',r.apply);addRow(dl,'유의사항',r.note);c.append(dl);
