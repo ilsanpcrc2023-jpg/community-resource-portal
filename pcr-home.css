@@ -303,3 +303,38 @@ header .logo-text .t1,.pcr-heading h1,.pcr-label h2,.pcr-work h2,.pcr-tab-head h
   .pcr-heading>.pcr-region{gap:5px;padding:7px 8px}
 }
 @media print{.pcr-heading::after{display:none!important}}
+
+
+/* ── 나에게 맞는 서비스 찾기 (8개 지역 공통) ── */
+.cf-entry{display:flex;align-items:center;width:100%;text-align:left;gap:14px;padding:17px 20px;margin:0 0 16px;background:#fff;border:1px solid #a5c2df;border-left:4px solid #0b4da2;border-radius:13px;color:#0b4da2;cursor:pointer;font:inherit;box-shadow:0 2px 8px #0b4da20a}
+.cf-entry:hover{background:#f5faff;border-color:#0b4da2}.cf-entry:focus-visible,.cf-panel :focus-visible{outline:3px solid #1766b5;outline-offset:3px}
+.cf-entry-icon{background:#e5effa;border-radius:12px;padding:10px 13px;font-size:23px;line-height:1.4}
+.cf-entry-text{display:grid;gap:3px;flex:1}.cf-entry-text strong{font-size:19px}.cf-entry-text small{color:#465b70;font-size:13px;line-height:1.5}.cf-entry-cta{font-size:14px;font-weight:700;white-space:nowrap}.cf-entry-cta span{font-size:20px}
+.cf-panel{max-width:1120px;margin:0 auto;color:#20354c;font-family:'Malgun Gothic','Noto Sans KR',sans-serif}
+.cf-panel [hidden]{display:none!important}.cf-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.cf-intro h2{font-size:27px;line-height:1.35;color:#0b4da2;margin:0 0 7px}.cf-intro p{margin:0;color:#526478;font-size:15px;line-height:1.6}.cf-region{display:inline-block;border:1px solid #c9dced;background:white;color:#174e84;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:700}
+.cf-privacy,.cf-notice{background:#edf5fc;border:1px solid #cddfec;border-radius:10px;margin:0 0 18px;padding:13px 16px;color:#294766;font-size:14px;line-height:1.65}
+.cf-form{background:white;border:1px solid #d9e3ee;border-radius:14px;padding:24px;margin-bottom:26px;box-shadow:0 3px 12px #152e4d08}
+.cf-question-grid,.cf-needs-grid,.cf-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.cf-field{display:grid;gap:7px;min-width:0}.cf-field-label{font-size:15px;font-weight:700}
+.cf-field select{width:100%;padding:11px 12px;min-height:48px;border:1px solid #bac9d8;border-radius:8px;background:white;color:#233b53;font:inherit;font-size:15px}
+.cf-needs{border:none;padding:0;margin:25px 0 0;min-width:0}.cf-needs legend{font-size:17px;font-weight:700;color:#243b50;margin-bottom:13px}
+.cf-needs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cf-need{display:flex;align-items:center;gap:10px;padding:13px 10px;border:1px solid #d6e2ee;border-radius:10px;background:white;cursor:pointer;min-height:70px}
+.cf-need:has(input:checked){border-color:#0b4da2;background:#edf5ff}.cf-need input{width:20px;height:20px;flex:none;accent-color:#0b4da2}.cf-need span{min-width:0;display:grid;gap:4px}.cf-need strong{color:#233e5b;font-size:14px}.cf-need small{font-size:12px;color:#546679;line-height:1.4}
+.cf-controls{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+.cf-primary,.cf-secondary{font:inherit;font-size:14px;min-height:44px;padding:10px 17px;border-radius:8px;font-weight:700;cursor:pointer}
+.cf-primary{color:white;background:#0b4da2;border:1px solid #0b4da2}.cf-primary:hover{background:#093b80}.cf-secondary{color:#1d507f;background:white;border:1px solid #c5d6e7}.cf-secondary:hover{background:#edf5fc}.cf-error{color:#a82a23;font-size:14px;margin:12px 0 0}
+.cf-results{scroll-margin-top:80px}.cf-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.cf-result-head h3{font-size:23px;margin:0;color:#0b4da2}.cf-result-count{font-size:16px;font-weight:700;color:#0b4da2}.cf-summary,.cf-muted{font-size:14px;line-height:1.6;color:#4e6276;margin:6px 0 12px}.cf-group{margin:23px 0}.cf-group>h3,.cf-external h3{font-size:17px;color:#233b53;margin:0 0 12px}
+.cf-card{border:1px solid #d5e2ef;background:#fff;border-radius:12px;padding:18px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cf-status{font-size:12px;color:#215b49;background:#e8f5ed;padding:4px 8px;border-radius:5px;font-weight:700}
+.cf-card h4{color:#164c83;font-size:17px;line-height:1.45;margin:0}.cf-card p{margin:0;font-size:14px;line-height:1.55}.cf-description{color:#394e63}.cf-reason{color:#225a8c;font-weight:700}
+.cf-details{margin:3px 0;display:grid;gap:7px;width:100%;font-size:13px;color:#33495d;line-height:1.6}.cf-detail-row{display:grid;grid-template-columns:77px minmax(0,1fr);gap:6px}.cf-detail-row dt{font-weight:700}.cf-detail-row dd{margin:0;overflow-wrap:anywhere}
+.cf-contact,.cf-sources,.cf-official-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cf-link,.cf-phone{color:#0b4da2;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700;overflow-wrap:anywhere}.cf-phone{border:1px solid #bed3e6;background:#f4f9ff;border-radius:6px;padding:8px 10px;text-decoration:none}
+.cf-card .cf-verified{font-size:12px;color:#5a6e81;line-height:1.5;margin-top:auto;padding-top:9px}.cf-external{background:#f5f9fd;border:1px solid #cbddeb;border-radius:12px;padding:18px;margin:25px 0}
+.cf-external p{font-size:14px;line-height:1.6;color:#4b6074;margin:0 0 12px}.cf-external h4{font-size:15px;margin:20px 0 9px}.cf-official-links .cf-link{background:white;border:1px solid #bed3e6;border-radius:7px;padding:10px 13px;text-decoration:none}
+@media(max-width:700px){.cf-entry{padding:13px 12px;gap:10px;margin-bottom:12px}.cf-entry-icon{font-size:18px;padding:8px 10px}.cf-entry-text strong{font-size:16px}.cf-entry-text small{font-size:12px}.cf-entry-cta{font-size:12px}.cf-intro h2{font-size:22px}.cf-form{padding:16px}.cf-question-grid,.cf-card-grid{grid-template-columns:1fr}.cf-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cf-need{padding:9px 7px;gap:7px}.cf-need strong{font-size:13px}.cf-need small{font-size:11px}.cf-controls{justify-content:stretch}.cf-controls button{flex:1}.cf-result-head h3{font-size:20px}}
+@media(max-width:345px){.cf-entry-icon{display:none}.cf-needs-grid{grid-template-columns:1fr}}
+
+/* Tabs remain horizontally scrollable when the new menu adds one item. */
+.tabs-inner:has([data-tab="care-finder"]){justify-content:flex-start}
+.tabs-inner [data-tab="care-finder"]{color:#0b4da2;font-weight:800}
+.cf-entry-text{min-width:0}.cf-panel .cf-intro h2{scroll-margin-top:135px}

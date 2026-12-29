@@ -117,3 +117,158 @@ document.getElementById('pcr-more').addEventListener('click',()=>{pcrShown+=12;p
 
 
 
+
+
+/* ── 나에게 맞는 서비스 찾기: 브라우저 내 규칙 기반 추천 (8개 지역 공통) ── */
+(function () {
+  'use strict';
+  const main = document.querySelector('.main'), tabs = document.querySelector('.tabs-inner'),
+    layout = document.querySelector('.pcr-layout');
+  if (!main || !tabs || !layout || document.getElementById('tab-care-finder')) return;
+  const categories = [
+    ['meal','식사·영양','식사 준비, 도시락'],
+    ['medical','의료·방문진료','방문진료, 방문간호'],
+    ['daily','가사·일상생활','청소, 일상돌봄'],
+    ['mobility','이동·병원동행','외출, 병원 이동'],
+    ['finance','의료비·경제지원','병원비, 생활비'],
+    ['rehab','재활·운동','보행, 보장구'],
+    ['cognition','치매·인지','기억력, 인지지원'],
+    ['housing','주거·안전','낙상 예방, 안전확인'],
+    ['social','정서·사회참여','말벗, 사회활동']
+  ];
+  const names = Object.fromEntries(categories.map(c => [c[0],c[1]]));
+  const region = () => document.querySelector('.rid-name')?.textContent.trim() || '현재 지역';
+  const records = () => typeof PCR_OFFICIAL !== 'undefined' && Array.isArray(PCR_OFFICIAL) ? PCR_OFFICIAL : [];
+  const el = (tag, cls, content) => {
+    const node = document.createElement(tag); if (cls) node.className = cls;
+    if (content !== undefined) node.textContent = content; return node;
+  };
+  const link = (label,url) => {
+    const a=el('a','cf-link',label);
+    try { const u = new URL(url); if (u.protocol !== 'https:') return null; a.href=u.href; }
+    catch { return null; }
+    a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';return a;
+  };
+  const panel = el('section','tab-panel cf-panel');panel.id='tab-care-finder';
+  const tab = el('button','tab-btn','나에게 맞는 서비스 찾기');tab.type='button';tab.dataset.tab='care-finder';
+  function openFinder(){
+    switchTab('care-finder',tab);
+    panel.querySelector('h2').focus({preventScroll:true});
+  }
+  tab.addEventListener('click',openFinder);tabs.prepend(tab);
+  const entry=el('button','cf-entry');entry.type='button';
+  entry.innerHTML='<span class="cf-entry-icon" aria-hidden="true">♥</span><span class="cf-entry-text"><strong>나에게 맞는 서비스 찾기</strong><small>생활 상황과 필요한 도움을 선택하고 맞춤형 돌봄서비스를 확인하세요.</small></span><span class="cf-entry-cta">시작하기 <span aria-hidden="true">›</span></span>';
+  entry.addEventListener('click',openFinder);
+  layout.before(entry);main.prepend(panel);
+  panel.innerHTML='<div class="cf-intro"><div><h2 tabindex="-1">나에게 맞는 서비스 찾기</h2><p>몇 가지 상황을 선택하면 지역과 전국의 공식 안내 중 관련 서비스를 찾아드립니다.</p></div><span class="cf-region"></span></div>'+
+    '<p class="cf-privacy"><strong>개인정보 입력 없이 이용하세요.</strong> 선택 내용은 현재 화면에서만 사용하며 서버에 저장하거나 통계로 전송하지 않습니다. AI 검색이 아닌 선택 조건 기반 추천입니다.</p>'+
+    '<form class="cf-form" autocomplete="off"></form><section class="cf-results" hidden aria-live="polite" aria-labelledby="cf-result-title"></section>';
+  const form=panel.querySelector('.cf-form'), result=panel.querySelector('.cf-results');
+  const selectedRegion=panel.querySelector('.cf-region');
+  const updateRegion=()=>{selectedRegion.textContent='이용 지역: '+region();};
+  updateRegion();
+  const questions=[
+    ['age','연령대 (선택)',[['','선택하지 않음'],['under65','65세 미만'],['over65','65세 이상']]],
+    ['living','함께 지내는 사람 (선택)',[['','선택하지 않음'],['alone','혼자 거주'],['family','가족·동거인 있음'],['nohelp','도와줄 사람이 부족함']]],
+    ['mobility','이동 및 외출 (선택)',[['','선택하지 않음'],['independent','혼자 이동 가능'],['assisted','외출에 도움이 필요'],['home','외출이 매우 어려움']]],
+    ['discharge','현재 돌봄 상황 (선택)',[['','선택하지 않음'],['discharged','퇴원 예정 또는 최근 퇴원'],['caregiver','가족 돌봄 부담'],['cost','의료비·생활비 부담'],['other','그 외 상황']]]
+  ];
+  const fields={};const grid=el('div','cf-question-grid');
+  for(const [id,label,options] of questions){
+    const box=el('label','cf-field'); box.append(el('span','cf-field-label',label)); const sel=el('select');
+    sel.id='cf-'+id;sel.autocomplete='off';
+    for(const [value,display] of options){const o=el('option','',display);o.value=value;sel.append(o);}
+    fields[id]=sel;box.append(sel);grid.append(box);
+  }
+  form.append(grid);
+  const field=el('fieldset','cf-needs');field.append(el('legend','','어떤 도움이 필요하신가요? (여러 개 선택 가능)'));
+  const needs=el('div','cf-needs-grid');
+  for(const [key,title,sub] of categories){
+    const label=el('label','cf-need'), input=el('input');input.type='checkbox';input.value=key;input.autocomplete='off';
+    const copy=el('span');copy.append(el('strong','',title),el('small','',sub));label.append(input,copy);needs.append(label);
+  }
+  field.append(needs);form.append(field);
+  const controls=el('div','cf-controls'),reset=el('button','cf-secondary','처음부터 다시'),submit=el('button','cf-primary','맞춤 서비스 찾아보기');
+  reset.type='button';submit.type='submit';controls.append(reset,submit);form.append(controls);
+  const error=el('p','cf-error');error.setAttribute('role','alert');error.hidden=true;form.append(error);
+  function clear(){form.reset();result.replaceChildren();result.hidden=true;error.textContent='';error.hidden=true;updateRegion();}
+  reset.addEventListener('click',clear);
+  form.addEventListener('change',()=>{result.replaceChildren();result.hidden=true;error.textContent='';error.hidden=true;});
+  window.addEventListener('pagehide',clear);
+  function matching(){
+    const chosen=new Set([...needs.querySelectorAll('input:checked')].map(n=>n.value));
+    const reason=new Map();
+    const add=(keys,why)=>keys.forEach(k=>{ if(!chosen.has(k)){if(!reason.has(k))reason.set(k,new Set());reason.get(k).add(why);} });
+    if(fields.living.value==='alone')add(['housing','social'],'혼자 거주');
+    if(fields.living.value==='nohelp')add(['daily','housing','social'],'도와줄 사람 부족');
+    if(fields.mobility.value==='assisted')add(['mobility','rehab'],'외출에 도움 필요');
+    if(fields.mobility.value==='home')add(['mobility','daily','medical'],'외출 어려움');
+    if(fields.discharge.value==='discharged')add(['medical','daily','rehab'],'퇴원 전후');
+    if(fields.discharge.value==='caregiver')add(['daily','social'],'가족 돌봄 부담');
+    if(fields.discharge.value==='cost')add(['finance'],'비용 부담');
+    const all=new Set([...chosen,...reason.keys()]);
+    const valid=records().filter(r=>r.title&&r.verifiedAt&&r.verifiedBy&&Array.isArray(r.sources)&&r.sources.length>0&&Array.isArray(r.cats)&&(r.scope==='전국 공통'||r.scope==='지역'));
+    const related=valid.map(r=>{
+      const direct=r.cats.filter(k=>chosen.has(k)), other=r.cats.filter(k=>reason.has(k));
+      return {r,direct,other,score:direct.length*100+other.length};
+    }).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.r.cats.length-b.r.cats.length);
+    return {chosen,reason,all,related};
+  }
+  function addRow(container,title,body){
+    if(!body)return;const row=el('div','cf-detail-row');row.append(el('dt','',title),el('dd','',body));container.append(row);
+  }
+  function card(item,context){
+    const {r,direct,other}=item, c=el('article','cf-card');
+    c.append(el('span','cf-status',r.scope==='지역'?'지역 공식 웹자료':'전국 공통 공식 웹자료'),el('h4','',r.title),el('p','cf-description',r.desc));
+    const why=direct.length?'선택한 '+direct.map(k=>names[k]).join('·')+'와 관련':other.map(k=>names[k]+' ('+[...context.reason.get(k)].join(', ')+')').join(' · ')+' 관련 참고';
+    c.append(el('p','cf-reason','추천 이유: '+why));
+    const dl=el('dl','cf-details');
+    addRow(dl,'대상·조건',r.target);addRow(dl,'신청·상담',r.apply);addRow(dl,'유의사항',r.note);c.append(dl);
+    const contacts=el('div','cf-contact');
+    for(const t of (Array.isArray(r.tel)?r.tel:[])){
+      if(!/^[0-9\s-]{3,20}$/.test(t))continue;
+      const a=el('a','cf-phone',t);a.href='tel:'+t.replace(/[^0-9]/g,'');contacts.append(a);
+    }
+    if(contacts.childNodes.length)c.append(contacts);
+    const sources=el('div','cf-sources');for(const s of r.sources){const a=link(s.name+' ↗',s.url);if(a)sources.append(a);}
+    c.append(el('p','cf-verified','확인일 '+r.verifiedAt+' · '+r.verifiedBy),sources);return c;
+  }
+  function addGroup(title,items,context){
+    const group=el('section','cf-group');group.append(el('h3','',title+' ('+items.length+'건)'));
+    if(!items.length)group.append(el('p','cf-muted','선택 조건에 맞는 공식 확인 자료가 아직 없습니다.'));
+    else {const list=el('div','cf-card-grid');for(const item of items)list.append(card(item,context));group.append(list);}
+    result.append(group);
+  }
+  function showResults(){
+    updateRegion();const context=matching();
+    if(!context.all.size){
+      error.textContent='필요한 도움을 하나 이상 선택해 주세요. 돌봄이 필요한 생활 상황을 선택해도 추천받을 수 있습니다.';error.hidden=false;result.replaceChildren();result.hidden=true;return;
+    }
+    error.hidden=true;result.replaceChildren();
+    const head=el('div','cf-result-head');const heading=el('h3','','맞춤 서비스 추천');heading.id='cf-result-title';heading.tabIndex=-1;head.append(heading,el('span','cf-result-count',context.related.length+'건'));
+    result.append(head);
+    if(context.chosen.size)result.append(el('p','cf-summary','선택한 도움: '+[...context.chosen].map(k=>names[k]).join(' · ')));
+    if(context.reason.size)result.append(el('p','cf-summary','생활 상황에 따라 함께 확인할 분야: '+[...context.reason.keys()].map(k=>names[k]).join(' · ')));
+    const age=fields.age.value;
+    if(age)result.append(el('p','cf-muted',age==='over65'?'65세 이상: 노인 대상 서비스의 세부 연령·소득·장기요양 조건을 확인하세요.':'65세 미만: 청·중장년 및 장애 등 해당 서비스의 대상 연령·조건을 확인하세요.'));
+    result.append(el('p','cf-notice','관련 분야를 추천한 결과로, 개인별 수급 자격·비용·접수 가능 여부는 해당 기관의 상담을 통해 확인해야 합니다.'));
+    addGroup(region()+' 공식 확인 자료',context.related.filter(x=>x.r.scope==='지역'),context);
+    addGroup('전국 공통 공식 확인 자료',context.related.filter(x=>x.r.scope==='전국 공통'),context);
+    const missing=[...context.all].filter(k=>!context.related.some(x=>x.r.cats.includes(k)));
+    if(missing.length)result.append(el('p','cf-notice','현재 포털의 공식 확인 자료에서 찾지 못한 분야: '+missing.map(k=>names[k]).join(' · ')+'. 아래 기관별 검색 및 공식 사이트에서 추가로 확인하세요.'));
+    const extra=el('section','cf-external');extra.append(el('h3','','포털 밖의 복지 정보도 찾아보기'),el('p','','아래 공식 사이트에서 추가 서비스와 신청 조건을 직접 확인할 수 있습니다. 선택한 상황은 외부 사이트로 전송하지 않습니다.'));
+    const external=el('div','cf-official-links');
+    for(const [title,url] of [['복지로','https://www.bokjiro.go.kr/'],['정부24','https://www.gov.kr/'],['국민건강보험공단 장기요양보험','https://www.longtermcare.or.kr/']]){const a=link(title+' ↗',url);if(a)external.append(a);}
+    extra.append(external);
+    if(typeof pcrSelectCat==='function'){
+      extra.append(el('h4','','포털에 등록된 다른 관련 자원'));
+      const row=el('div','cf-official-links');
+      for(const k of context.all){const b=el('button','cf-secondary',names[k]+' ›');b.type='button';b.addEventListener('click',()=>{pcrSelectCat(k);document.getElementById('pcr-results')?.scrollIntoView({behavior:'smooth',block:'start'});});row.append(b);}
+      extra.append(row);
+    }
+    result.append(extra);result.hidden=false;heading.focus({preventScroll:true});result.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();showResults();});
+  /* Preview can reselect region without retaining any answers. Actual portal changes region via its existing navigation. */
+  document.addEventListener('cf-region-change',clear);
+})();
