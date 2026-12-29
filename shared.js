@@ -2726,3 +2726,61 @@ function pgInit(){
   if(enhanced)pgRenderTopics();else pgRenderChips();
   pgRenderChapters('all');pgRenderForms('all');
 }
+
+/* ── 이용 통계: 공개 지역 페이지 조회만 (검색어·환자 사정 정보 제외) ── */
+(function initPortalWebAnalytics() {
+  'use strict';
+  const productionHosts = new Set([
+    'primarycarelink.kr', 'www.primarycarelink.kr',
+    'community-resource-portal.vercel.app'
+  ]);
+  const publicRegions = new Set([
+    '/', '/seongbuk/', '/gyeyang/', '/jeonju/', '/gwangju-buk/',
+    '/gwangju-gwangsan/', '/busan-seogu/', '/jeju/'
+  ]);
+  function publicPage(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || !productionHosts.has(url.host) ||
+          url.username || url.password || url.search || url.hash) return null;
+      let path = url.pathname;
+      if (path.endsWith('/index.html')) path = path.slice(0, -10);
+      if (!path.endsWith('/')) path += '/';
+      return publicRegions.has(path) ? url.origin + path : null;
+    } catch (_) { return null; }
+  }
+  // Do not load the vendor script on any URL with potentially sensitive parameters.
+  const initialPage = publicPage(window.location.href);
+  if (!initialPage || window.navigator.globalPrivacyControl === true ||
+      window.navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
+      window.va || document.getElementById('pcr-vercel-analytics')) return;
+
+  // Referrers are collected by the vendor; skip full external paths or parameters.
+  // Ordinary origin-only external referrals and known public portal paths are safe.
+  if (document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      if (!publicPage(document.referrer) &&
+          !(ref.protocol === 'https:' && !ref.username && !ref.password &&
+            ref.pathname === '/' && !ref.search && !ref.hash)) return;
+    } catch (_) { return; }
+  }
+
+  // Register the fail-closed filter before the analytics script is loaded.
+  // No custom events, form input, search terms, assessment answers or storage access.
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  let accepted = false;
+  window.va('beforeSend', function (event) {
+    if (accepted || !event || event.type !== 'pageview') return null;
+    if (publicPage(window.location.href) !== initialPage ||
+        publicPage(event.url) !== initialPage) return null;
+    accepted = true;
+    return { type: 'pageview', url: initialPage };
+  });
+  const script = document.createElement('script');
+  script.id = 'pcr-vercel-analytics';
+  script.src = '/_vercel/insights/script.js';
+  script.async = true;
+  script.referrerPolicy = 'no-referrer';
+  document.head.appendChild(script);
+})();
