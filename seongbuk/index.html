@@ -1112,9 +1112,33 @@ const modals = {
     <div class="info-row"><div class="info-label">전국 콜센터</div><div class="info-val">☎ <a href="tel:1899-9988">1899-9988</a> (치매상담콜센터, 24시간)</div></div>
     <div class="info-row"><div class="info-label">전국 정보</div><div class="info-val"><a href="https://www.nid.or.kr" target="_blank">🌐 중앙치매센터 →</a></div></div>
   `},
-  hospice: { title:'호스피스·완화의료', sub:'말기 환자 및 가족 지원 — 서울 성북구 제공기관 확인 필요', body:`
-    <div class="info-row"><div class="info-label">서울 성북구 제공기관</div><div class="info-val"><span style="color:var(--gold);font-weight:700;">확인 필요 — 확인되는 대로 목록을 반영하겠습니다.</span></div></div>
-    <div class="info-row"><div class="info-label">중앙호스피스센터</div><div class="info-val">☎ <a href="tel:1833-4673">1833-4673</a> | <a href="https://hospice.go.kr" target="_blank">hospice.go.kr →</a> — 전국 호스피스 전문기관 찾기</div></div>
+  /* HOSPICE: 지역별 기관 명단 (data/hospice.json) */
+  hospice: { title:'호스피스·완화의료', sub:'서울 성북구 — 전문기관 찾기', body:`
+<style>
+.hp{font-size:13px;line-height:1.55;color:var(--text,#1a1a1a)}
+.hp h4{color:var(--navy,#2f6690);font-size:14px;margin:0 0 8px;font-weight:750}
+.hp-note{color:var(--gray-400,#6b7482);font-size:11.5px;margin:8px 0;line-height:1.65}
+.hp-intro{background:#f3f7fb;border-radius:10px;padding:10px 12px;margin-bottom:16px;color:#3a5069;font-size:12px}
+.hp-list{display:grid;gap:8px}
+.hp-card{border:1px solid #e2e8ee;border-radius:10px;padding:11px 12px;overflow-wrap:anywhere;background:white}
+.hp-card[hidden]{display:none}
+.hp-head{display:flex;align-items:flex-start;gap:5px 10px;flex-wrap:wrap;justify-content:space-between}
+.hp-name{font-weight:750;font-size:13px;color:#253b50}
+.hp-meta{font-size:11px;color:#6b7482;margin-top:2px}
+.hp-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.hp-tag{font-size:11px;border-radius:5px;padding:2px 7px;font-weight:700}
+.hp-in{background:#e7f0fb;color:#285b88}.hp-home{background:#e4f2ea;color:#356545}.hp-con{background:#f0eafa;color:#6b4f88}
+.hp-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;font-size:12px}
+.hp a{color:#356c70;text-decoration:underline;text-underline-offset:2px;font-weight:650}
+.hp details{margin:14px 0;border:1px solid #dce4ec;border-radius:10px;padding:0 12px;background:#fff}
+.hp summary{cursor:pointer;font-weight:700;font-size:13px;color:#2f6690;padding:12px 0;list-style-position:inside}
+.hp-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.hp-filter label,.hp-filter output{font-size:11px;color:#526478}
+.hp-filter select{border:1px solid #ced8e2;border-radius:6px;background:white;padding:6px 8px;color:#233f57;font-size:12px;max-width:100%}
+.hp-other{padding-bottom:12px}.hp-source{border-top:1px solid #e2e8ee;padding-top:12px;margin-top:16px}
+.hp-legend{display:grid;gap:4px;font-size:11.5px;margin:8px 0;color:#526478}
+</style>
+<section class="hp" aria-label="서울 성북구 호스피스·완화의료 기관"><div class="hp-intro">말기 환자와 가족의 증상 완화 및 돌봄을 지원하는 전문기관입니다. 담당 의료진과 상담 후 필요한 서비스 유형에 맞춰 기관에 문의하세요.</div><div data-hospice-list="seongbuk" aria-live="polite"><p class="hp-note">기관 목록을 불러오는 중입니다.</p></div><div class="hp-legend"><div><strong>입원형</strong> · 전문기관 병동에서 입원 돌봄</div><div><strong>가정형</strong> · 환자의 가정에서 방문 돌봄</div><div><strong>자문형</strong> · 입원 또는 외래 진료 중 호스피스팀 상담 및 지원</div></div><div data-hospice-notes></div><div class="hp-source"><a href="https://hospice.go.kr/" target="_blank" rel="noopener noreferrer">중앙호스피스센터 · 전국 전문기관 찾기 ↗</a><p class="hp-note">국가암정보센터 상담전화: <a href="tel:15778899">1577-8899</a></p></div></section>
   `},
   ic_homecare: { title:'재가 의료급여 서비스', sub:'서울 성북구 — 퇴원환자 지역사회 통합지원', body:`
     <div class="info-row"><div class="info-label">전담부서</div><div class="info-val">성북구청 복지정책과 ☎ <a href="tel:02-2241-2472">02-2241-2472 / 2476 / 2477</a></div></div>
@@ -1201,5 +1225,6 @@ pgInit();
 
 </script>
 <script src="/pcr-home.js"></script>
+<script src="/hospice.js"></script>
 </body>
 </html>

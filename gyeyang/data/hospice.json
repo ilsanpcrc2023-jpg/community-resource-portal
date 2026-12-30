@@ -1,0 +1,111 @@
+{
+  "region": "인천 계양구",
+  "sourceFile": "전문병원_상세 (1).xlsx",
+  "sourceDate": "2026-12-30",
+  "sourceDescription": "사용자 제공 호스피스·완화의료 전문기관 조회 명단",
+  "sourceUrl": "https://hospice.go.kr/",
+  "records": [
+    {
+      "name": "가천대 길병원",
+      "province": "인천광역시",
+      "district": "남동구",
+      "institutionType": "상급종합병원",
+      "phone": "032-460-3591",
+      "serviceTypes": [
+        "입원형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=9",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=9",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "가톨릭관동대학교 국제성모병원",
+      "province": "인천광역시",
+      "district": "서구",
+      "institutionType": "종합병원",
+      "phone": "032-290-3635",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=59",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=59",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "가톨릭대학교 인천성모병원",
+      "province": "인천광역시",
+      "district": "부평구",
+      "institutionType": "상급종합병원",
+      "phone": "032-280-6201",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=41",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=41",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "봄날요양병원",
+      "province": "인천광역시",
+      "district": "남동구",
+      "institutionType": "요양병원",
+      "phone": "032-464-9101",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=92",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=92",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "인천광역시의료원",
+      "province": "인천광역시",
+      "district": "동구",
+      "institutionType": "종합병원",
+      "phone": "032-580-6359",
+      "serviceTypes": [
+        "입원형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=138",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=138",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "인하대학교병원",
+      "province": "인천광역시",
+      "district": "중구",
+      "institutionType": "상급종합병원",
+      "phone": "032-890-3744",
+      "serviceTypes": [
+        "입원형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=70",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=70",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    }
+  ],
+  "notes": [
+    "첨부 명단과 일부 기관 안내의 상담번호가 다를 수 있습니다. 국제성모병원(별도 안내 032-290-3638), 인천성모병원(별도 안내 032-280-6202)은 기관에 재확인하세요."
+  ],
+  "provinceLabel": "인천시",
+  "localLabel": "인천 계양구 관내 기관"
+}

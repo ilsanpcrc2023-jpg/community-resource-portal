@@ -1,0 +1,406 @@
+{
+  "region": "서울 성북구",
+  "sourceFile": "전문병원_상세.xlsx",
+  "sourceDate": "2026-12-30",
+  "sourceDescription": "사용자 제공 호스피스·완화의료 전문기관 조회 명단",
+  "sourceUrl": "https://hospice.go.kr/",
+  "records": [
+    {
+      "name": "가톨릭대학교 서울성모병원",
+      "province": "서울특별시",
+      "district": "서초구",
+      "institutionType": "상급종합병원",
+      "phone": "02-2258-1901",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=8",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=8",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "가톨릭대학교 여의도성모병원",
+      "province": "서울특별시",
+      "district": "영등포구",
+      "institutionType": "종합병원",
+      "phone": "02-3779-2552",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=74",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=74",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "가톨릭대학교 은평성모병원",
+      "province": "서울특별시",
+      "district": "은평구",
+      "institutionType": "종합병원",
+      "phone": "02-2030-4296",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=28",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=28",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "강북삼성병원",
+      "province": "서울특별시",
+      "district": "종로구",
+      "institutionType": "상급종합병원",
+      "phone": "010-2018-1186",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=186",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=186",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "경희대학교병원",
+      "province": "서울특별시",
+      "district": "동대문구",
+      "institutionType": "상급종합병원",
+      "phone": "02-958-9900",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=133",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=133",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "고려대학교 구로병원",
+      "province": "서울특별시",
+      "district": "구로구",
+      "institutionType": "상급종합병원",
+      "phone": "02-2626-2807",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=7",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=7",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "고려대학교 안암병원",
+      "province": "서울특별시",
+      "district": "성북구",
+      "institutionType": "상급종합병원",
+      "phone": "02-920-6341",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=125",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=125",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "국립중앙의료원",
+      "province": "서울특별시",
+      "district": "중구",
+      "institutionType": "종합병원",
+      "phone": "02-2276-2240",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=68",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=68",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "삼성서울병원",
+      "province": "서울특별시",
+      "district": "강남구",
+      "institutionType": "상급종합병원",
+      "phone": "02-3410-3550",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=140",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=140",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울대학교병원",
+      "province": "서울특별시",
+      "district": "종로구",
+      "institutionType": "상급종합병원",
+      "phone": "02-2072-3066",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=55",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=55",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울아산병원",
+      "province": "서울특별시",
+      "district": "송파구",
+      "institutionType": "상급종합병원",
+      "phone": "1688-7575",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=109",
+      "local": false,
+      "sourcePhone": "대표번호-1688-7575",
+      "phoneLabel": "대표번호",
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=109",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울적십자병원",
+      "province": "서울특별시",
+      "district": "종로구",
+      "institutionType": "종합병원",
+      "phone": "02-2002-8970",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=104",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=104",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울특별시 동부병원",
+      "province": "서울특별시",
+      "district": "동대문구",
+      "institutionType": "종합병원",
+      "phone": "02-920-9375",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=29",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=29",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울특별시 북부병원",
+      "province": "서울특별시",
+      "district": "중랑구",
+      "institutionType": "병원",
+      "phone": "02-2036-0419",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=44",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=44",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울특별시 서남병원",
+      "province": "서울특별시",
+      "district": "양천구",
+      "institutionType": "종합병원",
+      "phone": "02-6300-9088",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=58",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=58",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울특별시 서북병원",
+      "province": "서울특별시",
+      "district": "은평구",
+      "institutionType": "병원",
+      "phone": "02-3156-3208",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=43",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=43",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "서울특별시 서울의료원",
+      "province": "서울특별시",
+      "district": "중랑구",
+      "institutionType": "종합병원",
+      "phone": "02-2276-7000",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=38",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=38",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "연세노블병원",
+      "province": "서울특별시",
+      "district": "은평구",
+      "institutionType": "병원",
+      "phone": "02-384-0009",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=169",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=169",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "연세대학교 강남세브란스병원",
+      "province": "서울특별시",
+      "district": "강남구",
+      "institutionType": "상급종합병원",
+      "phone": "1599-6114",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=153",
+      "local": false,
+      "sourcePhone": "대표번호-1599-6114",
+      "phoneLabel": "대표번호",
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=153",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "연세대학교 세브란스병원",
+      "province": "서울특별시",
+      "district": "서대문구",
+      "institutionType": "상급종합병원",
+      "phone": "1599-1004",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=110",
+      "local": false,
+      "sourcePhone": "02-1599-1004",
+      "phoneLabel": "대표·진료예약",
+      "phoneNote": "병원 공식 대표·진료예약 번호에 맞춰 지역번호 02를 제외함",
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=110",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "이화여자대학교 목동병원",
+      "province": "서울특별시",
+      "district": "양천구",
+      "institutionType": "상급종합병원",
+      "phone": "02-2650-2922",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=111",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=111",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "인성기념의원",
+      "province": "서울특별시",
+      "district": "강동구",
+      "institutionType": "의원",
+      "phone": "02-2135-3577",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=107",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=107",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "중앙보훈병원",
+      "province": "서울특별시",
+      "district": "강동구",
+      "institutionType": "종합병원",
+      "phone": "02-2225-1781",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=65",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=65",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "천주교서울대교구 전진상의원",
+      "province": "서울특별시",
+      "district": "금천구",
+      "institutionType": "의원",
+      "phone": "02-802-9313",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=52",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=52",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "한국원자력의학원 원자력병원",
+      "province": "서울특별시",
+      "district": "노원구",
+      "institutionType": "종합병원",
+      "phone": "02-970-2798",
+      "serviceTypes": [
+        "입원형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=72",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=72",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    }
+  ],
+  "notes": [
+    "서울의료원은 첨부 명단에 입원형으로 표기되어 있으나 권역센터 안내에는 자문형도 확인됩니다. 자문형 이용 여부는 기관에 문의하세요."
+  ],
+  "provinceLabel": "서울시",
+  "localLabel": "서울 성북구 관내 기관"
+}

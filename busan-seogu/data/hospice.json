@@ -1,0 +1,174 @@
+{
+  "region": "부산 서구",
+  "sourceFile": "전문병원_상세 (3).xlsx",
+  "sourceDate": "2026-12-30",
+  "sourceDescription": "사용자 제공 호스피스·완화의료 전문기관 조회 명단",
+  "sourceUrl": "https://hospice.go.kr/",
+  "records": [
+    {
+      "name": "고신대학교 복음병원",
+      "province": "부산광역시",
+      "district": "서구",
+      "institutionType": "상급종합병원",
+      "phone": "051-990-5226",
+      "serviceTypes": [
+        "입원형",
+        "가정형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=77",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=77",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "동남권원자력의학원 원자력병원",
+      "province": "부산광역시",
+      "district": "기장군",
+      "institutionType": "종합병원",
+      "phone": "051-720-5159",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=185",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=185",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "동래성모병원",
+      "province": "부산광역시",
+      "district": "동래구",
+      "institutionType": "병원",
+      "phone": "051-559-8888",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=71",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=71",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "메리놀병원",
+      "province": "부산광역시",
+      "district": "중구",
+      "institutionType": "종합병원",
+      "phone": "051-461-2471",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=103",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=103",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "부산대학교병원",
+      "province": "부산광역시",
+      "district": "서구",
+      "institutionType": "상급종합병원",
+      "phone": "051-240-7866",
+      "serviceTypes": [
+        "입원형",
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=6",
+      "local": true,
+      "phoneLabel": "입원형",
+      "additionalPhones": [
+        {
+          "phone": "051-240-8394",
+          "label": "자문형"
+        }
+      ],
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=6",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "부산보훈병원",
+      "province": "부산광역시",
+      "district": "사상구",
+      "institutionType": "종합병원",
+      "phone": "051-601-6113",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=64",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=64",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "부산성모병원",
+      "province": "부산광역시",
+      "district": "남구",
+      "institutionType": "종합병원",
+      "phone": "051-933-7133",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=27",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=27",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "온병원",
+      "province": "부산광역시",
+      "district": "부산진구",
+      "institutionType": "종합병원",
+      "phone": "051-607-0561",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=106",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=106",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "인제대학교 해운대백병원",
+      "province": "부산광역시",
+      "district": "해운대구",
+      "institutionType": "종합병원",
+      "phone": "051-797-0125",
+      "serviceTypes": [
+        "자문형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=187",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=187",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "인창요양병원",
+      "province": "부산광역시",
+      "district": "동구",
+      "institutionType": "요양병원",
+      "phone": "051-466-1004",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=89",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=89",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    }
+  ],
+  "notes": [],
+  "provinceLabel": "부산시",
+  "localLabel": "부산 서구 관내 기관"
+}

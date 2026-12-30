@@ -1,0 +1,110 @@
+{
+  "region": "전주시",
+  "sourceFile": "전문병원_상세 (2).xlsx",
+  "sourceDate": "2026-12-30",
+  "sourceDescription": "사용자 제공 호스피스·완화의료 전문기관 조회 명단",
+  "sourceUrl": "https://hospice.go.kr/",
+  "records": [
+    {
+      "name": "군산의료원",
+      "province": "전북특별자치도",
+      "district": "군산시",
+      "institutionType": "종합병원",
+      "phone": "063-472-5850",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=81",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=81",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "남원의료원",
+      "province": "전북특별자치도",
+      "district": "남원시",
+      "institutionType": "종합병원",
+      "phone": "063-620-1233",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=32",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=32",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "엠마오사랑병원",
+      "province": "전북특별자치도",
+      "district": "전주시 완산구",
+      "institutionType": "병원",
+      "phone": "063-230-5317",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=45",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=45",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "예수병원",
+      "province": "전북특별자치도",
+      "district": "전주시 완산구",
+      "institutionType": "종합병원",
+      "phone": "063-230-9352",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=139",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=139",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "원불교 원병원",
+      "province": "전북특별자치도",
+      "district": "익산시",
+      "institutionType": "병원",
+      "phone": "063-843-3582",
+      "serviceTypes": [
+        "입원형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=75",
+      "local": false,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=75",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "전북대학교병원",
+      "province": "전북특별자치도",
+      "district": "전주시 덕진구",
+      "institutionType": "상급종합병원",
+      "phone": "063-250-2478",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=11",
+      "local": true,
+      "additionalPhones": [
+        {
+          "phone": "063-250-2489",
+          "label": "권역센터 안내 번호"
+        }
+      ],
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=11",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    }
+  ],
+  "notes": [],
+  "provinceLabel": "전북특별자치도",
+  "localLabel": "전주시 관내 기관"
+}

@@ -1,0 +1,43 @@
+{
+  "region": "제주특별자치도",
+  "sourceFile": "전문병원_상세 (4).xlsx",
+  "sourceDate": "2026-12-30",
+  "sourceDescription": "사용자 제공 호스피스·완화의료 전문기관 조회 명단",
+  "sourceUrl": "https://hospice.go.kr/",
+  "records": [
+    {
+      "name": "메디오름가정의학과의원",
+      "province": "제주특별자치도",
+      "district": "제주시",
+      "institutionType": "의원",
+      "phone": "064-757-5080",
+      "serviceTypes": [
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=184",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=184",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    },
+    {
+      "name": "제주대학교병원",
+      "province": "제주특별자치도",
+      "district": "제주시",
+      "institutionType": "종합병원",
+      "phone": "064-717-2365",
+      "serviceTypes": [
+        "입원형",
+        "가정형"
+      ],
+      "sourceUrl": "http://hospice.go.kr/?menuno=60&organ_no=33",
+      "local": true,
+      "source": "http://hospice.go.kr/?menuno=60&organ_no=33",
+      "verifiedAt": "2026-12-30",
+      "verifiedBy": "사용자 제공 전문기관 조회 명단 대조 (개별 운영·전화 확인 전)"
+    }
+  ],
+  "notes": [],
+  "provinceLabel": "제주특별자치도",
+  "localLabel": "제주도 내 기관"
+}
