@@ -2784,3 +2784,39 @@ function pgInit(){
   script.referrerPolicy = 'no-referrer';
   document.head.appendChild(script);
 })();
+/* PORTAL_FONT_SIZE: 개인 화면 설정, 환자 정보·검색어·이용통계와 무관 */
+(function(){
+  'use strict';
+  function init(){
+    const header=document.querySelector('header .header-right');
+    if(!header||header.querySelector('.portal-font-menu'))return;
+    const sizes=[100,115,130], key='portal-display-size';
+    let step=0;
+    try{const saved=Number(sessionStorage.getItem(key));if(sizes.includes(saved))step=sizes.indexOf(saved);}catch(_){}
+    const menu=document.createElement('details');menu.className='portal-font-menu';
+    menu.innerHTML='<summary aria-label="글씨 크기 조절"><span class="portal-font-label">글씨 크기</span></summary><div class="portal-font-panel"><div class="portal-font-panel-title">화면 크기 <output aria-live="polite"></output></div><div class="portal-font-actions" role="group" aria-label="글씨 크기 조절"><button type="button" data-step="-1" aria-label="글씨 작게">가−</button><button type="button" data-step="0" aria-label="기본 크기">기본</button><button type="button" data-step="1" aria-label="글씨 크게">가+</button></div></div>';
+    const [down,reset,up]=menu.querySelectorAll('button');
+    function render(){
+      const value=sizes[step];
+      if(value===100)delete document.body.dataset.portalSize;
+      else document.body.dataset.portalSize=String(value);
+      menu.querySelector('output').textContent=value+'%';
+      down.disabled=step===0;reset.disabled=step===0;up.disabled=step===sizes.length-1;
+      menu.querySelector('summary').setAttribute('aria-label','글씨 크기 조절, 현재 '+value+'%');
+      try{sessionStorage.setItem(key,String(value));}catch(_){}
+    }
+    down.addEventListener('click',()=>{step=Math.max(0,step-1);render()});
+    reset.addEventListener('click',()=>{step=0;render()});
+    up.addEventListener('click',()=>{step=Math.min(sizes.length-1,step+1);render()});
+    document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+    menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
+    header.prepend(menu);render();
+    // The sticky tab strip follows the actual header height, even after zoom/wrapping.
+    const bar=header.closest?.('header');
+    if(bar&&typeof ResizeObserver!=='undefined'){
+      const sync=()=>document.body.style.setProperty('--portal-header-height',bar.offsetHeight+'px');
+      sync();new ResizeObserver(sync).observe(bar);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

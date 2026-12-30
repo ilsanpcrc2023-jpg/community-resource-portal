@@ -338,3 +338,17 @@ header .logo-text .t1,.pcr-heading h1,.pcr-label h2,.pcr-work h2,.pcr-tab-head h
 .tabs-inner:has([data-tab="care-finder"]){justify-content:flex-start}
 .tabs-inner [data-tab="care-finder"]{color:#0b4da2;font-weight:800}
 .cf-entry-text{min-width:0}.cf-panel{scroll-margin-top:132px}.cf-panel .cf-intro h2{scroll-margin-top:132px}
+
+/* 지역사회 자원 연계 포털 — 따뜻한 아이보리와 차분한 블루그레이 */
+.pcr-home {
+  background:linear-gradient(180deg,transparent 0,transparent 235px,#f1f4f6 355px,#f1f4f6 100%),
+    linear-gradient(112deg,#faf9f4 0%,#f2f4f5 48%,#d8e4ec 100%);
+  border-bottom-color:#dce4e9;
+}
+.pcr-heading h1{color:#244764}
+.pcr-heading .pcr-eyebrow{color:#416b70}
+.pcr-heading p:not(.pcr-eyebrow){color:#536675}
+.pcr-heading::after{mix-blend-mode:multiply;opacity:.94}
+@media(max-width:760px){
+  .pcr-home{background:linear-gradient(180deg,transparent 0,transparent 180px,#f1f4f6 315px,#f1f4f6 100%),linear-gradient(112deg,#faf9f4 0%,#f2f4f5 48%,#d8e4ec 100%)}
+}

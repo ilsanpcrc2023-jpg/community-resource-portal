@@ -1348,3 +1348,45 @@ footer strong{color:rgba(255,255,255,.85);}
 .pg-download-link:hover{background:#edf5f5;border-color:#8aadb7;}
 @media(max-width:740px){.pc-overview{padding:14px;}.pc-overview-heading h2{font-size:18px;}.pc-overview-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.pc-overview-action{min-height:47px;padding:8px 9px;gap:8px;}.pc-overview-info{padding:11px 12px;}.pc-overview-info-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:9px;}.pc-overview-info-grid>div+div{padding-left:10px;}.pc-overview-info-grid strong{font-size:16px;}.pc-overview-quantity strong{font-size:19px;}.pc-overview-homepage,.pc-overview-national{margin-left:0;}.pc-overview-contact{gap:7px 12px;}.pc-overview-meta{gap:5px 10px;}.pc-app-content{align-items:flex-start;gap:10px;}.pc-app-qrcode{width:88px;}.pc-app-heading small{font-size:11px;}.pc-overview-note{font-size:11px;}}
 @media(max-width:360px){.pc-overview{padding:11px;}.pc-overview-heading h2{font-size:16px;}.pc-overview-icon{width:36px;height:36px;flex-basis:36px;}.pc-overview-info-grid strong{font-size:14px;}.pc-overview-quantity strong{font-size:18px;}.pc-overview-action strong{font-size:12px;}.pc-overview-action-icon{width:29px;height:29px;flex-basis:29px;}.pc-overview-action-arrow{display:none;}.pc-app-content{flex-direction:column;}.pc-app-qrcode{width:100px;align-self:center;}}
+/* PORTAL_FONT_SIZE: 이용자 화면 글씨·버튼 크기 조절 (개인 세션 전용) */
+html body[data-portal-size="115"]{zoom:1.15}
+html body[data-portal-size="130"]{zoom:1.3}
+.portal-font-menu{position:relative;color:#2f4053;flex-shrink:0}
+.portal-font-menu summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid #d4dfe8;border-radius:8px;padding:7px 10px;background:#fff;color:#274d70;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+.portal-font-menu summary::-webkit-details-marker{display:none}
+.portal-font-menu summary::before{content:"가";display:grid;place-items:center;font-size:15px;font-weight:800}
+.portal-font-menu summary::after{content:"▾";font-size:10px;color:#627286}
+.portal-font-panel{position:absolute;z-index:120;top:calc(100% + 8px);right:0;width:224px;background:white;border:1px solid #d7e1ea;border-radius:12px;padding:12px;box-shadow:0 8px 24px #15365126}
+.portal-font-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;margin-bottom:8px;color:#284d70}
+.portal-font-panel output{color:#475569;font-weight:650;font-size:12px}
+.portal-font-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.portal-font-actions button{min-height:38px;padding:6px 4px;border:1px solid #d4dfe8;border-radius:7px;background:#f7fafc;color:#244b6e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.portal-font-actions button:disabled{color:#85919e;background:#f3f5f7;cursor:default}
+.portal-font-actions button:hover:not(:disabled){background:#e6eef6}
+.portal-font-menu summary:focus-visible,.portal-font-actions button:focus-visible{outline:2px solid #0b4da2;outline-offset:2px}
+@media(max-width:560px){
+ header{min-height:60px;height:auto!important;flex-wrap:wrap;padding-top:5px!important;padding-bottom:5px!important;gap:4px}
+ header .header-right{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+ .portal-font-menu summary{padding:6px 7px;gap:3px}
+ .portal-font-menu .portal-font-label{display:none}
+ .portal-font-panel{width:min(224px,72vw)}
+}
+body[data-portal-size] header{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;padding-top:6px;padding-bottom:6px}
+body[data-portal-size] .pcr-categories{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(max-width:1100px){body[data-portal-size] .pcr-layout{grid-template-columns:1fr}}
+@media(max-width:850px){
+ body[data-portal-size] .pcr-heading{grid-template-columns:1fr;grid-template-areas:"copy" "region";gap:8px}
+ body[data-portal-size] .pcr-heading::after{display:none}
+ body[data-portal-size] .pcr-region{justify-self:start}
+}
+@media(max-width:480px){body[data-portal-size] .portal-font-panel{width:184px}body[data-portal-size] .pcr-categories{grid-template-columns:1fr}}
+@media print{.portal-font-menu{display:none!important}html body[data-portal-size]{zoom:1!important}}
+/* 확대 시 좁은 화면에서 팝업 이탈과 글자 가림 방지 */
+html body .tabs-wrap{top:var(--portal-header-height,64px)}
+@media(max-width:850px){
+ body[data-portal-size] .pcr-heading>div{max-width:100%;width:100%}
+}
+@media(max-width:560px){
+ header .portal-font-menu{position:static}
+ header .portal-font-panel{right:8px;top:calc(100% + 6px);width:min(224px,calc(100% - 16px))}
+}
