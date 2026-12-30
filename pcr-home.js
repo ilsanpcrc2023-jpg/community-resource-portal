@@ -112,7 +112,10 @@ function pcrReset(){
 }
 document.querySelectorAll('[data-pcr-cat]').forEach(b=>b.addEventListener('click',()=>pcrSelectCat(b.dataset.pcrCat)));
 document.getElementById('pcr-search-form').addEventListener('submit',e=>{e.preventDefault();pcrSearch(document.getElementById('pcr-query').value);});
-document.getElementById('pcr-clear').addEventListener('click',pcrReset);
+const pcrClearButton=document.getElementById('pcr-clear');
+pcrClearButton.textContent='검색 초기화';
+pcrClearButton.setAttribute('aria-label','검색 초기화');
+pcrClearButton.addEventListener('click',()=>{pcrReset();document.getElementById('pcr-query').focus();});
 document.getElementById('pcr-more').addEventListener('click',()=>{pcrShown+=12;pcrRenderResults();});
 
 
