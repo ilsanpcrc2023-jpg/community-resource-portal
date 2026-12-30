@@ -352,3 +352,16 @@ header .logo-text .t1,.pcr-heading h1,.pcr-label h2,.pcr-work h2,.pcr-tab-head h
 @media(max-width:760px){
   .pcr-home{background:linear-gradient(180deg,transparent 0,transparent 180px,#f1f4f6 315px,#f1f4f6 100%),linear-gradient(112deg,#faf9f4 0%,#f2f4f5 48%,#d8e4ec 100%)}
 }
+/* 아트워크와 배경의 경계를 부드럽게 연결하고 확대에서도 제목 영역을 확보한다. */
+@media(min-width:761px){
+ .pcr-heading::after{
+   width:min(66%,675px);background-size:cover;background-position:right center;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9%,#000 92%,transparent 100%);
+   mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9%,#000 92%,transparent 100%);
+ }
+}
+@media(max-width:760px){.pcr-heading::after{background-size:cover}}
+/* 확대할수록 카드가 더 조밀해지지 않게 열 수를 제한. */
+body[data-portal-size] .pcr-categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){body[data-portal-size] .pcr-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body[data-portal-size] .pcr-categories{grid-template-columns:1fr}}
