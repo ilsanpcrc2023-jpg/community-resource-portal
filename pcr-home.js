@@ -276,3 +276,24 @@ document.getElementById('pcr-more').addEventListener('click',()=>{pcrShown+=12;p
   /* Preview can reselect region without retaining any answers. Actual portal changes region via its existing navigation. */
   document.addEventListener('cf-region-change',clear);
 })();
+
+/* Present the current region in two lines without changing the existing dialog or click handler. */
+(function(){
+  function formatRegionButton(){
+    document.querySelectorAll('.pcr-heading>.pcr-region').forEach(function(button){
+      if(button.querySelector('.pcr-place'))return;
+      const label=Array.from(button.childNodes).find(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim());
+      if(!label)return;
+      const place=document.createElement('span');
+      place.className='pcr-place';
+      const current=document.createElement('small');
+      current.textContent='현재 지역';
+      const name=document.createElement('strong');
+      name.textContent=label.textContent.trim();
+      place.append(current,name);
+      label.replaceWith(place);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',formatRegionButton,{once:true});
+  else formatRegionButton();
+})();
